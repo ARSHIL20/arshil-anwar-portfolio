@@ -77,7 +77,7 @@ export const majorProjects: MajorProject[] = [
     ],
     role: 'Co-built full-stack interface, FastAPI orchestration, Gemini API integration, and automated validation tests.',
     limitations: 'Demonstrates policy enforcement across controlled synthetic attack test suites.',
-    future: 'Expand multi-tool policy policies and benchmark suites across external connectors.',
+    future: 'Expand multi-tool security policies and benchmark suites across external connectors.',
   },
   {
     key: 'standards',

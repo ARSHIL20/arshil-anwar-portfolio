@@ -1,14 +1,14 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SceneBoundary } from './scene-boundary';
-import SkyCloudShader from './sky-cloud-shader';
 import type { CloudMixInput } from './sky-cloud-shader';
 import styles from './cinematic-sequence.module.scss';
+
+const SkyCloudShader = dynamic(() => import('./sky-cloud-shader'), { ssr: false });
 
 export function CinematicSequence({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -87,17 +87,58 @@ export function CinematicSequence({ children }: { children: ReactNode }) {
     const node = root.current;
     const layer = visual.current;
     if (!node || !layer) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      setMotionOk(true);
-      const timeline = gsap.timeline({
-        scrollTrigger: { trigger: node, start: 'top top', end: 'bottom top', scrub: .35 },
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const syncMotion = () => setMotionOk(motionQuery.matches);
+    syncMotion();
+    motionQuery.addEventListener('change', syncMotion);
+
+    let mediaRevert: (() => void) | undefined;
+    let disposed = false;
+    let gsapStarted = false;
+
+    const initScrollTimeline = async () => {
+      if (gsapStarted || disposed || !motionQuery.matches) return;
+      gsapStarted = true;
+      window.removeEventListener('scroll', onScrollStart);
+      window.removeEventListener('wheel', onScrollStart);
+      window.removeEventListener('touchstart', onScrollStart);
+      window.removeEventListener('keydown', onScrollKey);
+
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import('gsap'),
+        import('gsap/ScrollTrigger'),
+      ]);
+      if (disposed) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+      const media = gsap.matchMedia();
+      media.add('(prefers-reduced-motion: no-preference)', () => {
+        const timeline = gsap.timeline({
+          scrollTrigger: { trigger: node, start: 'top top', end: 'bottom top', scrub: .35 },
+        });
+        timeline.to(layer, { '--sky-shift': '-8%', '--sky-scale': '1.08', duration: 1, ease: 'none' }, 0)
+          .to(layer, { '--fog': '1', duration: .55, ease: 'power1.in' }, .45);
       });
-      timeline.to(layer, { '--sky-shift': '-8%', '--sky-scale': '1.08', duration: 1, ease: 'none' }, 0)
-        .to(layer, { '--fog': '1', duration: .55, ease: 'power1.in' }, .45);
-      return () => setMotionOk(false);
-    });
+      mediaRevert = () => media.revert();
+    };
+
+    const onScrollStart = () => {
+      void initScrollTimeline();
+    };
+    const onScrollKey = (event: KeyboardEvent) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'End', 'Home'].includes(event.code)) {
+        void initScrollTimeline();
+      }
+    };
+    if (window.scrollY > 0) {
+      void initScrollTimeline();
+    } else {
+      window.addEventListener('scroll', onScrollStart, { once: true, passive: true });
+      window.addEventListener('wheel', onScrollStart, { once: true, passive: true });
+      window.addEventListener('touchstart', onScrollStart, { once: true, passive: true });
+      window.addEventListener('keydown', onScrollKey, { passive: true });
+    }
 
     const measure = () => {
       sceneRect.current = layer.getBoundingClientRect();
@@ -117,7 +158,13 @@ export function CinematicSequence({ children }: { children: ReactNode }) {
     mo.observe(document.body, { childList: true, subtree: false });
 
     return () => {
-      media.revert();
+      disposed = true;
+      window.removeEventListener('scroll', onScrollStart);
+      window.removeEventListener('wheel', onScrollStart);
+      window.removeEventListener('touchstart', onScrollStart);
+      window.removeEventListener('keydown', onScrollKey);
+      motionQuery.removeEventListener('change', syncMotion);
+      mediaRevert?.();
       ro.disconnect();
       io.disconnect();
       mo.disconnect();
@@ -127,10 +174,16 @@ export function CinematicSequence({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!motionOk) return;
-    const context = document.createElement('canvas').getContext('webgl2');
-    setWebgl(Boolean(context));
-    context?.getExtension('WEBGL_lose_context')?.loseContext();
+    if (!motionOk) {
+      setWebgl(false);
+      return;
+    }
+    const enable = () => setWebgl(true);
+    const node = root.current;
+    node?.addEventListener('pointerdown', enable, { once: true, passive: true });
+    return () => {
+      node?.removeEventListener('pointerdown', enable);
+    };
   }, [motionOk]);
 
   return (
@@ -139,6 +192,7 @@ export function CinematicSequence({ children }: { children: ReactNode }) {
       ref={root}
       className={styles.sequence}
       onPointerMove={(event) => {
+        if (motionOk && !webgl) setWebgl(true);
         const layer = visual.current;
         if (!layer || !motionOk || dialogOpen || event.pointerType !== 'mouse') return;
         pendingMove.current.x = event.clientX;
@@ -180,7 +234,13 @@ export function CinematicSequence({ children }: { children: ReactNode }) {
         }
       }}
     >
-      <div className={styles.visual} ref={visual} aria-hidden="true" data-motion={motionOk ? 'on' : 'off'}>
+      <div
+        className={styles.visual}
+        ref={visual}
+        aria-hidden="true"
+        data-motion={motionOk ? 'on' : 'off'}
+        data-paused={(!visible || !tabActive || dialogOpen) || undefined}
+      >
         <div className={styles.sky} ref={skyRef}>
           <Image src="/images/sky/day.webp" alt="" fill priority sizes="100vw" />
         </div>

@@ -30,6 +30,7 @@ body, p, h1, h2, h3, h4, figure { margin: 0; }
 a { color: inherit; }
 a, button { -webkit-tap-highlight-color: transparent; }
 button, input, textarea, select { font: inherit; color: inherit; }
+input, textarea, select, [role="tab"], summary { scroll-margin-block: 6.5rem; }
 button, summary { cursor: pointer; }
 img { display: block; max-width: 100%; }
 svg { flex-shrink: 0; }
@@ -38,7 +39,7 @@ section[id], main[id] { scroll-margin-top: .75rem; }
 .shell { @include shell; }
 .section { padding-block: var(--section-y); }
 .section-line { border-block-start: 1px solid var(--line); }
-.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.visually-hidden { position: absolute; top: 0; left: 0; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: fixed; z-index: 100; top: .75rem; left: 1rem; background: var(--raised); color: var(--ink); border-radius: .5rem; padding: .75rem 1rem; opacity: 0; pointer-events: none; transform: translateY(calc(-100% - 2.5rem)); transition: transform .25s var(--ease), opacity .2s var(--ease); }
 .skip-link:focus { opacity: 1; pointer-events: auto; transform: translateY(0); }
 

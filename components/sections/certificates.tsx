@@ -1,5 +1,9 @@
-import { CertificateArchive } from '@/components/certificates/certificate-archive';
+import dynamic from 'next/dynamic';
 import { certificates } from '@/data/certificates';
+
+const CertificateArchive = dynamic(() =>
+  import('@/components/certificates/certificate-archive').then((m) => m.CertificateArchive),
+);
 
 export function Certificates() {
   return (

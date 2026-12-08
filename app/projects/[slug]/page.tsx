@@ -30,6 +30,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       ...(canonical ? { url: canonical } : {}),
       ...(project.images?.[0] && url ? { images: [project.images[0].src] } : {}),
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.name} | Arshil Anwar`,
+      description: project.summary,
+    },
   };
 }
 
@@ -56,8 +61,8 @@ export default async function CaseStudy({ params }: { params: Params }) {
           <h1 className="heading">{project.name}</h1>
           <p className="lede">{project.summary}</p>
           <div className={styles.links}>
-            {project.live && <a href={project.live} className="pill primary">Live demo <ArrowUpRight size={16} aria-hidden="true" /></a>}
-            {project.repo && <a href={project.repo} className="pill outline">View source <ArrowUpRight size={16} aria-hidden="true" /></a>}
+            {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer" className="pill primary">Live demo <ArrowUpRight size={16} aria-hidden="true" /></a>}
+            {project.repo && <a href={project.repo} target="_blank" rel="noopener noreferrer" className="pill outline">View source <ArrowUpRight size={16} aria-hidden="true" /></a>}
             {project.images?.length ? <ProjectGallery name={project.name} images={project.images} /> : null}
           </div>
         </header>

@@ -26,7 +26,7 @@
 }
 .courseworkMeta { display: flex; align-items: center; gap: .85rem; }
 .courseworkSub { font-size: .96rem; font-weight: 600; color: var(--ink); margin-top: .18rem; }
-.courseworkPanel h4 { margin: .1rem 0 0; font-size: clamp(1.06rem, 1.3vw, 1.2rem); font-weight: 750; }
+.courseworkPanel h3 { margin: .1rem 0 0; font-size: clamp(1.06rem, 1.3vw, 1.2rem); font-weight: 750; }
 .courseworkPanel ul { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; margin: 0; }
 .courseworkPanel li {
   border: 1px solid var(--line);

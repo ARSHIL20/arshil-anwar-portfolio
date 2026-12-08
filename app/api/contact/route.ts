@@ -20,7 +20,10 @@ function allowed(key: string, limit: number) {
     entry.hits += 1;
     return true;
   }
-  if (buckets.size >= 4096) return false;
+  if (buckets.size >= 4096) {
+    const oldest = buckets.keys().next().value;
+    if (oldest !== undefined) buckets.delete(oldest);
+  }
   buckets.set(key, { hits: 1, expires: now + WINDOW });
   return true;
 }
@@ -39,13 +42,22 @@ export async function POST(request: Request) {
   const origin = request.headers.get('origin');
   const requestUrl = new URL(request.url);
   const host = request.headers.get('host');
-  const hostOrigin = host ? `${requestUrl.protocol}//${host}` : undefined;
+  const forwardedProto = request.headers.get('x-forwarded-proto')?.split(',')[0].trim().toLowerCase();
+  const proto = forwardedProto === 'http' || forwardedProto === 'https' ? `${forwardedProto}:` : requestUrl.protocol;
+  const hostOrigin = host ? `${proto}//${host}` : undefined;
   if (origin && origin !== requestUrl.origin && origin !== hostOrigin && origin !== siteUrl()?.origin) {
     return json({ error: 'This form only accepts requests from the portfolio.' }, 403);
   }
 
-  const remote = process.env.VERCEL ? request.headers.get('x-vercel-forwarded-for')?.split(',')[0].trim() : undefined;
-  if (!allowed(`network:${remote || 'local'}`, remote ? 12 : 40)) {
+  const forwarded = request.headers.get('x-vercel-forwarded-for')
+    || request.headers.get('cf-connecting-ip')
+    || request.headers.get('x-real-ip')
+    || request.headers.get('x-forwarded-for');
+  const remoteIp = forwarded?.split(',')[0].trim();
+  const networkKey = remoteIp
+    ? createHash('sha256').update(remoteIp).digest('hex')
+    : 'local';
+  if (!allowed(`network:${networkKey}`, remoteIp ? 12 : 40)) {
     return json({ error: 'Too many messages. Please wait a minute and try again.' }, 429);
   }
   if (Number(request.headers.get('content-length')) > MAX_BYTES) return json({ error: 'Message is too large.' }, 413);

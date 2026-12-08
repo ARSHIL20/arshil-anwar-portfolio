@@ -6,7 +6,6 @@ import type { ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, FolderGit2, Layers } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { MajorProject } from '@/data/projects';
 import styles from './projects.module.scss';
@@ -25,7 +24,9 @@ export function ProjectSwitcher({ minors, children }: { minors: MajorProject[]; 
       defaultValue="major"
       className={styles.switcher}
       onValueChange={() => {
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        void import('gsap/ScrollTrigger').then(({ ScrollTrigger }) => {
+          requestAnimationFrame(() => ScrollTrigger.refresh());
+        });
       }}
     >
       <TabsList className={styles.tabList} aria-label="Project type">

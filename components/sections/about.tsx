@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import { ArrowDownToLine, ArrowUpRight } from 'lucide-react';
 import {
   animate,
@@ -42,7 +42,7 @@ function KineticWord({
 }) {
   const reduced = useSafeReducedMotion();
   const letters = [...word];
-  const initialY = from === 'below' ? '105%' : '-105%';
+  const revealed = inView || reduced;
 
   return (
     <span className={styles.word} aria-hidden="true">
@@ -50,14 +50,14 @@ function KineticWord({
         const order = reverse ? letters.length - 1 - i : i;
         return (
           <span key={`${char}-${i}`} className={styles.letterMask}>
-            <motion.span
+            <span
               className={styles.letter}
-              initial={reduced ? { y: '0%' } : { y: initialY }}
-              animate={inView || reduced ? { y: '0%' } : { y: initialY }}
-              transition={reduced ? { duration: 0 } : { delay: baseDelay + order * 0.05, duration: 0.95, ease: EASE }}
+              data-from={from}
+              data-revealed={revealed || undefined}
+              style={{ '--letter-delay': reduced ? '0s' : `${baseDelay + order * 0.05}s` } as CSSProperties}
             >
               {char}
-            </motion.span>
+            </span>
           </span>
         );
       })}
@@ -65,17 +65,25 @@ function KineticWord({
   );
 }
 
-function StudioNoteCard({ inView }: { inView: boolean }) {
+function StudioNoteCard({ active }: { active: boolean }) {
   const reduced = useSafeReducedMotion();
   const [noteIdx, setNoteIdx] = useState(0);
   const [typed, setTyped] = useState(0);
   const [phase, setPhase] = useState<'typing' | 'stamped'>('typing');
+  const [tabVisible, setTabVisible] = useState(true);
+
+  useEffect(() => {
+    const sync = () => setTabVisible(!document.hidden);
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, []);
 
   const message = STUDIO_NOTES[noteIdx];
   const visibleText = reduced ? message : message.slice(0, typed);
 
   useEffect(() => {
-    if (!inView || reduced) return;
+    if (!active || !tabVisible || reduced) return;
     let delay = 55;
     let next: () => void;
 
@@ -97,10 +105,10 @@ function StudioNoteCard({ inView }: { inView: boolean }) {
 
     const id = window.setTimeout(next, delay);
     return () => window.clearTimeout(id);
-  }, [inView, reduced, phase, typed, message]);
+  }, [active, tabVisible, reduced, phase, typed, message]);
 
   return (
-    <div className={styles.noteCard} aria-label="How I work">
+    <div className={styles.noteCard}>
       <div className={styles.noteTop}>
         <span className={styles.noteEyebrow}>How I work</span>
         <span className={`${styles.noteStamp} ${phase === 'stamped' || reduced ? styles.noteStampPressed : ''}`}>
@@ -141,6 +149,10 @@ function InteractiveDossier() {
   const sx = useSpring(px, { stiffness: 160, damping: 20 });
   const sy = useSpring(py, { stiffness: 160, damping: 20 });
   const sOpen = useSpring(openness, { stiffness: 95, damping: 18 });
+
+  useEffect(() => () => {
+    if (moveRaf.current) window.cancelAnimationFrame(moveRaf.current);
+  }, []);
 
   const rotateY = useTransform([sx, sOpen], ([x, o]: number[]) => (-20 + x * 12) * (1 - o) + x * 3 * o);
   const rotateX = useTransform([sy, sOpen], ([y, o]: number[]) => (6 - y * 7) * (1 - o) - y * 2 * o);
@@ -233,7 +245,12 @@ export function About() {
   const stageRaf = useRef(0);
   const stagePos = useRef({ x: 0, y: 0 });
   const inView = useInView(sectionRef, { once: true, amount: 0.2 });
+  const activeInView = useInView(sectionRef, { amount: 0.05 });
   const reduced = useSafeReducedMotion();
+
+  useEffect(() => () => {
+    if (stageRaf.current) window.cancelAnimationFrame(stageRaf.current);
+  }, []);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -298,6 +315,20 @@ export function About() {
     pointerX.set(0);
     pointerY.set(0);
     animate(spotR, 0, { duration: 0.38, ease: EASE });
+  };
+
+  const handlePortraitClick = () => {
+    if (reduced || !stageRef.current || !window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    const x = rect.width * 0.5;
+    const y = rect.height * 0.5;
+    if (spotR.get() > 10) {
+      animate(spotR, 0, { duration: 0.38, ease: EASE });
+    } else {
+      sSpotX.jump(x);
+      sSpotY.jump(y);
+      animate(spotR, 145, { duration: 0.45, ease: EASE });
+    }
   };
 
   return (
@@ -381,12 +412,12 @@ export function About() {
 
             {profile.portrait && (
               <div className={styles.portraitCol} data-entrance-item>
-                <div className={styles.portraitFrame}>
+                <div className={styles.portraitFrame} onClick={handlePortraitClick}>
                   <motion.div className={`${styles.portraitWrap} ${styles.layerBase}`} style={{ x: portraitX }}>
                     <Image
                       {...profile.portrait}
                       alt={profile.portrait.alt}
-                      sizes="(max-width: 720px) 75vw, 320px"
+                      sizes="(max-width: 720px) 240px, 320px"
                       className={styles.portraitImg}
                     />
                   </motion.div>
@@ -398,7 +429,7 @@ export function About() {
                     <Image
                       {...profile.portrait}
                       alt=""
-                      sizes="(max-width: 720px) 75vw, 320px"
+                      sizes="(max-width: 720px) 240px, 320px"
                       className={`${styles.portraitImg} ${styles.portraitDuotone}`}
                     />
                   </motion.div>
@@ -409,7 +440,7 @@ export function About() {
 
             <div className={styles.cardsCol} data-entrance-item>
               <InteractiveDossier />
-              <StudioNoteCard inView={inView} />
+              <StudioNoteCard active={activeInView} />
             </div>
           </div>
         </motion.div>

@@ -49,7 +49,7 @@ export function Journey() {
                   <p className={styles.courseworkSub}>{education.location}</p>
                 </div>
               </div>
-              <h4>Relevant coursework</h4>
+              <h3>Relevant coursework</h3>
               <ul>{education.coursework.map((subject) => <li key={subject}>{subject}</li>)}</ul>
             </div>
           </div>

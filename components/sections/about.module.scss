@@ -82,6 +82,14 @@
 
 .letter {
   display: inline-block;
+  transform: translateY(105%);
+  transition: transform .95s cubic-bezier(.16, 1, .3, 1) var(--letter-delay, 0s);
+}
+.letter[data-from='above'] {
+  transform: translateY(-105%);
+}
+.letter[data-revealed] {
+  transform: translateY(0%);
 }
 
 .layerBase {
@@ -594,6 +602,13 @@
   .cardsCol {
     grid-column: 1 / -1;
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .spotlightHint,
+  .backdropStage .layerInk {
+    display: none;
   }
 }
 

@@ -33,16 +33,19 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
     const check = () => {
       frame = 0;
       const focusLine = window.innerHeight * .36;
-      const current = sections.filter((element) => element.getBoundingClientRect().top < focusLine).at(-1);
+      const sectionTops = sections.map((element) => ({ id: element.id, top: element.getBoundingClientRect().top }));
+      const atmosphereBottom = atmosphere?.getBoundingClientRect().bottom ?? 0;
+      const scrollRange = Math.max(0, root.scrollHeight - root.clientHeight);
+      const y = window.scrollY;
+      const current = sectionTops.filter((item) => item.top < focusLine).at(-1);
       setActiveId(current?.id ?? 'home');
-      setOverScene((atmosphere?.getBoundingClientRect().bottom ?? 0) > 110);
-      const scrollRange = root.scrollHeight - root.clientHeight;
-      root.style.setProperty('--page-progress', String(scrollRange > 0 ? window.scrollY / scrollRange : 0));
+      setOverScene(atmosphereBottom > 110);
+      root.style.setProperty('--page-progress', String(scrollRange > 0 ? y / scrollRange : 0));
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(check); };
-    check();
+    schedule();
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', schedule, { passive: true });
     return () => {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
@@ -85,7 +88,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
           })}
         </nav>
         <div className={styles.controls}>
-          {profile.resume && <a className={styles.quick} href="/resume"><ArrowDownToLine size={15} /> Resume</a>}
+          {profile.resume && <a className={styles.quick} href="/resume"><ArrowDownToLine size={15} aria-hidden="true" /> Resume</a>}
           <a className={styles.quick} href={anchor('contact')}>Contact <ArrowUpRight size={14} aria-hidden="true" /></a>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
@@ -100,7 +103,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
                     {label}<ArrowUpRight size={17} aria-hidden="true" />
                   </a>
                 ))}
-                {profile.resume && <a href="/resume" onClick={() => setOpen(false)}>Resume<ArrowDownToLine size={16} /></a>}
+                {profile.resume && <a href="/resume" onClick={() => setOpen(false)}>Resume<ArrowDownToLine size={16} aria-hidden="true" /></a>}
               </nav>
             </DialogContent>
           </Dialog>

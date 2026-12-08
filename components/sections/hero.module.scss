@@ -1,18 +1,17 @@
-@font-face {
-  font-family: 'Host Grotesk';
-  src: url('../../styles/fonts/host-grotesk.woff2') format('woff2');
-  font-weight: 300 800;
-  font-display: swap;
-}
-
 .hero {
   min-height: 100svh; position: relative; display: grid; place-items: center; color: #f8fcff;
-  padding: clamp(5.75rem, 13vh, 9rem) var(--gutter) clamp(7rem, 15vh, 10rem);
+  padding: clamp(5.75rem, 13vh, 9rem) max(var(--gutter), env(safe-area-inset-left)) clamp(7rem, 15vh, 10rem) max(var(--gutter), env(safe-area-inset-right));
   isolation: isolate;
   overflow-x: clip;
 }
+.hero::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 9.5rem; pointer-events: none; z-index: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(7, 38, 68, 0.44) 100%);
+}
 .hero :focus-visible { outline-color: #e7fbff; }
 .middle {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 100%;
   display: grid;
@@ -21,8 +20,8 @@
 }
 .identity {
   display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .25rem 0;
-  text-shadow: 0 2px 12px rgba(10, 48, 82, 0.55); font-family: var(--font-code), monospace; font-size: clamp(.6rem, .94vw, .76rem);
-  line-height: 1.6; letter-spacing: .105em; text-transform: uppercase; font-weight: 500;
+  text-shadow: 0 2px 14px rgba(7, 36, 66, 0.72); font-family: var(--font-code), monospace; font-size: clamp(.6rem, .94vw, .76rem);
+  line-height: 1.6; letter-spacing: .105em; text-transform: uppercase; font-weight: 600;
 }
 .identity span + span::before { content: '·'; display: inline-block; margin-inline: clamp(.35rem, 1.25vw, 1rem); color: #d8f4ff; }
 
@@ -44,33 +43,47 @@
 .nameGlassStage::before {
   content: '';
   position: absolute;
-  inset: -18% -8%;
+  inset: -52% -26%;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(closest-side at 50% 52%, rgba(9, 46, 84, 0.20) 0%, rgba(12, 62, 110, 0.07) 58%, transparent 100%);
+  background: radial-gradient(closest-side at 50% 52%, rgba(15, 78, 138, 0.36) 0%, rgba(36, 118, 196, 0.16) 62%, transparent 100%);
+}
+.hero [data-name-reveal],
+.hero [data-hero-detail] {
+  animation: heroRise .55s var(--ease) both;
+}
+@keyframes heroRise {
+  from { transform: translateY(10px); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero [data-name-reveal],
+  .hero [data-hero-detail] { animation: none; }
 }
 
 .name {
-  font-family: 'Host Grotesk', var(--font-display), Georgia, sans-serif;
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-hero), var(--font-body), Arial, sans-serif;
   font-size: clamp(2.2rem, 7.6vw, 6.8rem);
   font-weight: 800; line-height: .95; letter-spacing: -.035em; white-space: nowrap;
   padding: .08em .04em;
   text-align: center;
-  color: rgba(255, 255, 255, 0.72);
-  -webkit-text-fill-color: rgba(255, 255, 255, 0.22);
-  -webkit-text-stroke: 1.35px rgba(255, 255, 255, 0.88);
-  text-shadow: 0 10px 28px rgba(8, 42, 78, 0.36);
+  color: rgba(255, 255, 255, 0.92);
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.72);
+  -webkit-text-stroke: 1.4px rgba(255, 255, 255, 0.98);
+  text-shadow: 0 10px 30px rgba(6, 34, 64, 0.58), 0 2px 12px rgba(6, 34, 64, 0.48);
   transition: -webkit-text-fill-color .45s var(--ease), text-shadow .45s var(--ease), opacity .3s var(--ease);
 }
 .name:hover {
-  -webkit-text-fill-color: rgba(255, 255, 255, 0.42);
-  text-shadow: 0 12px 34px rgba(8, 42, 78, 0.48);
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 12px 34px rgba(6, 34, 64, 0.65);
 }
 .name em {
   font-style: normal;
   font-weight: 800; margin-inline-start: .04em;
-  -webkit-text-fill-color: rgba(235, 248, 255, 0.32);
-  -webkit-text-stroke: 1.35px rgba(255, 255, 255, 0.94);
+  -webkit-text-fill-color: rgba(235, 248, 255, 0.8);
+  -webkit-text-stroke: 1.4px rgba(255, 255, 255, 1);
 }
 
 .fluidOverlay {
@@ -87,7 +100,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  font-family: 'Host Grotesk', var(--font-body), sans-serif;
+  font-family: var(--font-hero), var(--font-body), sans-serif;
   font-weight: 800;
   letter-spacing: -0.035em;
 }
@@ -95,7 +108,7 @@
   display: block;
 }
 
-.strap { font-size: clamp(.91rem, 1.45vw, 1.2rem); margin: .25rem auto 1.65rem; font-weight: 650; max-width: 24rem; text-shadow: 0 2px 12px rgba(10, 48, 82, 0.58); }
+.strap { font-size: clamp(.91rem, 1.45vw, 1.2rem); margin: .25rem auto 1.65rem; font-weight: 650; max-width: 24rem; text-shadow: 0 2px 14px rgba(7, 36, 66, 0.72); }
 .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; }
 .cta {
   position: relative; overflow: hidden;
@@ -128,10 +141,11 @@
 }
 .actions .intro:hover { background: rgba(12, 60, 99, 0.78); border-color: rgba(255, 255, 255, 0.85); color: #ffffff; }
 .bottom {
-  position: absolute; inset: auto var(--gutter) 1.3rem; display: grid; align-items: center; grid-template-columns: 1fr auto 1fr;
-  border-block-start: 1px solid rgba(237, 247, 255, 0.42); padding-block-start: .45rem;
+  position: absolute; inset: auto max(var(--gutter), env(safe-area-inset-right)) max(1.3rem, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  z-index: 1; display: grid; align-items: center; grid-template-columns: 1fr auto 1fr;
+  border-block-start: 1px solid rgba(237, 247, 255, 0.48); padding-block-start: .45rem;
   font-family: var(--font-code), monospace; font-size: .675rem; letter-spacing: .05em;
-  text-shadow: 0 1px 8px rgba(10, 48, 82, 0.45);
+  text-shadow: 0 1px 10px rgba(7, 36, 66, 0.72);
 }
 .scroll, .links a {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; text-decoration: none;
@@ -145,16 +159,29 @@
 .introDialog > h2 { font-size: clamp(3rem, 7vw, 6.5rem); margin-bottom: .25rem; }
 @media (max-width: 640px) {
   .hero { min-height: max(32rem, 100svh); }
-  .identity { max-width: 24rem; margin-inline: auto; letter-spacing: .04em; }
+  .identity { max-width: 24rem; margin-inline: auto; letter-spacing: .04em; gap: .25rem .75rem; }
+  .identity span + span::before { display: none; }
   .nameGlassStage { min-height: clamp(3.6rem, 11vw, 5.5rem); padding: 0; }
-  .name { font-size: clamp(2rem, 9.6vw, 3.8rem); -webkit-text-stroke: 1.15px rgba(255, 255, 255, 0.9); }
-  .name em { -webkit-text-stroke: 1.15px rgba(255, 255, 255, 0.98); }
-  .strap { max-width: 16rem; }
-  .bottom { grid-template-columns: 1fr auto; }
+  .name { font-size: clamp(1.9rem, 9.8vw, 3.8rem); -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.94); }
+  .name em { -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.98); }
+  .strap { max-width: 18rem; }
+  .bottom { grid-template-columns: 1fr auto; gap: .25rem .5rem; }
+  .scroll { white-space: nowrap; font-size: .64rem; }
   .location { display: none; }
 }
-@media (max-width: 365px) { .cta, .actions .intro { padding-inline: .86rem; font-size: .77rem; gap: .4rem; } }
+@media (max-width: 400px) {
+  .bottom { inset-inline: max(.85rem, env(safe-area-inset-left)) max(.85rem, env(safe-area-inset-right)); }
+  .links { gap: .1rem; }
+  .links a { padding: .3rem .45rem; }
+}
+@media (max-width: 365px) {
+  .name { font-size: clamp(1.72rem, 10.2vw, 2.2rem); }
+  .cta, .actions .intro { padding-inline: .86rem; font-size: .77rem; gap: .4rem; }
+}
 @media (max-height: 500px) and (orientation: landscape) {
-  .hero { min-height: 33rem; padding-block: 5rem 6.5rem; }
-  .name { font-size: clamp(4.2rem, 11.2vw, 7.6rem); }
+  .hero { min-height: max(22.5rem, 100svh); padding-block: 4.5rem 4.25rem; }
+  .nameGlassStage { min-height: clamp(3.2rem, 8vw, 5.5rem); }
+  .name { font-size: clamp(2.4rem, 7.8vw, 5.2rem); }
+  .strap { margin: .15rem auto 1rem; }
+  .bottom { bottom: max(.65rem, env(safe-area-inset-bottom)); }
 }

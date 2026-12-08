@@ -75,6 +75,12 @@
 
 .foreground { margin-top: calc(-1 * max(30rem, 100svh)); position: relative; }
 
+.visual[data-paused] .sky img,
+.visual[data-paused] .cloudVeil,
+.visual[data-paused] .skySunGlow {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .visual { position: absolute; inset: 0 0 auto; z-index: auto; }
   .visual img, .cloudVeil, .skySunGlow { animation: none; }

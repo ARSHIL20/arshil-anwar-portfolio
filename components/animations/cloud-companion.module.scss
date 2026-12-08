@@ -33,7 +33,8 @@
   animation: petBob 5.2s ease-in-out infinite alternate;
 }
 
-.pet[data-dragging] .svg {
+.pet[data-dragging] .svg,
+.pet[data-paused] .svg {
   animation: none;
 }
 
@@ -43,8 +44,13 @@
   animation: teacherPoint 3.4s ease-in-out infinite alternate;
 }
 
-.pet[data-dragging] .pointerArm {
+.pet[data-dragging] .pointerArm,
+.pet[data-paused] .pointerArm {
   animation: none;
+}
+
+.pet[data-paused] .scarf {
+  animation-play-state: paused;
 }
 
 .scarf {

@@ -56,7 +56,7 @@ float fbm(vec2 p, int octaves) {
   float value = 0.0;
   float amp = 0.52;
   mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 3; i++) {
     if (i >= octaves) break;
     value += amp * noise(p);
     p = rot * p * 2.04 + vec2(1.7, 9.2);
@@ -100,17 +100,17 @@ void main() {
     fbm(flow + vec2(5.2 - t * 0.5, 1.3 + t * 0.25), 2)
   );
   vec2 r = vec2(
-    fbm(flow * 1.45 + 2.3 * q + vec2(1.7 + t * 1.15, 9.2), 3),
-    fbm(flow * 1.45 + 2.3 * q + vec2(8.3 - t * 0.65, 2.8), 3)
+    fbm(flow * 1.45 + 2.3 * q + vec2(1.7 + t * 1.15, 9.2), 2),
+    fbm(flow * 1.45 + 2.3 * q + vec2(8.3 - t * 0.65, 2.8), 2)
   );
 
-  float cloudBase = fbm(flow * 1.3 + 2.0 * r - vec2(t * 0.72, 0.0), 4);
-  float cloudFine = fbm(flow * 2.9 - vec2(t * 1.2, t * 0.16) + r * 0.85, 3);
+  float cloudBase = fbm(flow * 1.3 + 2.0 * r - vec2(t * 0.72, 0.0), 3);
+  float cloudFine = fbm(flow * 2.9 - vec2(t * 1.2, t * 0.16) + r * 0.85, 2);
   float horizonLift = smoothstep(0.05, 0.68, 1.0 - uv.y) * 0.14;
   float density = smoothstep(0.32, 0.80, cloudBase * 0.74 + cloudFine * 0.34 + horizonLift + pulseBand * 0.26 + fieldM * 0.14);
 
   // Self-shadowing light scattering (crisp sunlit cloud crests over cerulean blue)
-  float shade = fbm(flow * 1.3 + 2.0 * r + vec2(-0.08, 0.14) - vec2(t * 0.72, 0.0), 3);
+  float shade = fbm(flow * 1.3 + 2.0 * r + vec2(-0.08, 0.14) - vec2(t * 0.72, 0.0), 2);
   float rim = clamp((cloudBase - shade) * 3.4 + 0.66, 0.0, 1.0);
 
   // Cloudscape sky palette (deep cerulean zenith to airy baby-blue horizon)
@@ -137,9 +137,11 @@ export default function SkyCloudShader({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeRef = useRef(active);
+  const wakeRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     activeRef.current = active;
+    if (active) wakeRef.current?.();
   }, [active]);
 
   useEffect(() => {
@@ -188,9 +190,10 @@ export default function SkyCloudShader({
     const uPulseAge = gl.getUniformLocation(program, 'uPulseAge');
 
     const resize = () => {
-      const scale = 0.42;
-      const w = Math.max(1, Math.floor(canvas.clientWidth * scale));
-      const h = Math.max(1, Math.floor(canvas.clientHeight * scale));
+      const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || window.innerWidth < 768;
+      const scale = lowPower ? 0.28 : 0.36;
+      const w = Math.min(640, Math.max(1, Math.floor(canvas.clientWidth * scale)));
+      const h = Math.min(360, Math.max(1, Math.floor(canvas.clientHeight * scale)));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
@@ -201,18 +204,31 @@ export default function SkyCloudShader({
     resize();
 
     let raf = 0;
+    let running = false;
+    let lost = false;
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      lost = true;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      running = false;
+    };
+
     const start = performance.now();
+    let lastDraw = 0;
     let smoothVx = 0;
     let smoothVy = 0;
 
-    const render = (now: number) => {
-      raf = requestAnimationFrame(render);
-      if (!activeRef.current) return;
+    const drawFrame = (now: number, force = false) => {
+      const s = input.current;
+      const isInteractive = Math.abs(s.vx) > 0.02 || Math.abs(s.vy) > 0.02 || (s.pulseTime > 0 && now - s.pulseTime < 2200);
+      if (!force && !isInteractive && now - lastDraw < 34) return;
+      lastDraw = now;
+
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.useProgram(program);
       gl.bindVertexArray(vao);
 
-      const s = input.current;
       smoothVx = smoothVx * 0.88 + s.vx * 0.12;
       smoothVy = smoothVy * 0.88 + s.vy * 0.12;
       s.vx *= 0.9;
@@ -226,10 +242,40 @@ export default function SkyCloudShader({
       gl.uniform1f(uPulseAge, s.pulseTime > 0 ? (now - s.pulseTime) / 1000 : 99.0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
-    raf = requestAnimationFrame(render);
+
+    const render = (now: number) => {
+      if (lost || !activeRef.current) {
+        running = false;
+        raf = 0;
+        return;
+      }
+      drawFrame(now);
+      raf = requestAnimationFrame(render);
+    };
+
+    const wake = () => {
+      if (running || lost || !activeRef.current) return;
+      running = true;
+      raf = requestAnimationFrame(render);
+    };
+    wakeRef.current = wake;
+
+    const onRestored = () => {
+      lost = false;
+      drawFrame(performance.now(), true);
+      wake();
+    };
+    canvas.addEventListener('webglcontextlost', onLost);
+    canvas.addEventListener('webglcontextrestored', onRestored);
+
+    drawFrame(performance.now(), true);
+    wake();
 
     return () => {
-      cancelAnimationFrame(raf);
+      wakeRef.current = null;
+      if (raf) cancelAnimationFrame(raf);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
       ro.disconnect();
       gl.deleteBuffer(vbo);
       gl.deleteVertexArray(vao);

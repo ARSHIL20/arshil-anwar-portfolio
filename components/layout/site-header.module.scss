@@ -1,5 +1,6 @@
 .header {
   position: fixed; z-index: 20; top: 0; inset-inline: 0; isolation: isolate;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   color: var(--ink); background: color-mix(in srgb, var(--paper) 88%, #76b5e8 12%);
   border-block-end: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
   backdrop-filter: blur(16px) saturate(1.25);

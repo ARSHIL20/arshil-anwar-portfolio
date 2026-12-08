@@ -18,11 +18,26 @@ const PET_MOODS: Mood[] = ['sparkle', 'love'];
 
 export function CloudCompanion() {
   const reduced = useSafeReducedMotion();
+  const [desktopOk, setDesktopOk] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const update = () => setDesktopOk(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  if (!desktopOk || reduced) return null;
+  return <CloudCompanionStage />;
+}
+
+function CloudCompanionStage() {
   const stageRef = useRef<HTMLDivElement>(null);
   const petRef = useRef<HTMLDivElement>(null);
-  const [desktopOk, setDesktopOk] = useState(false);
   const [mood, setMood] = useState<Mood>('track');
   const [dragging, setDragging] = useState(false);
+  const [paused, setPaused] = useState(false);
   const moodIndex = useRef(0);
   const moodTimer = useRef<number>(0);
   const petCenter = useRef<{ x: number; y: number } | null>(null);
@@ -43,32 +58,36 @@ export function CloudCompanion() {
   const eyeY = useSpring(rawEyeY, { stiffness: 170, damping: 24 });
 
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    const update = () => setDesktopOk(media.matches);
-    update();
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  }, []);
-
-  useEffect(() => {
-    if (!desktopOk || reduced) return;
-
     const measure = () => {
       const pet = petRef.current;
       if (!pet) return;
       const rect = pet.getBoundingClientRect();
+      if (userDraggedRef.current) {
+        const curX = petX.get();
+        const curY = petY.get();
+        const baseLeft = rect.left - curX;
+        const baseTop = rect.top - curY;
+        const clampedX = Math.min(Math.max(8 - baseLeft, window.innerWidth - rect.width - 8 - baseLeft), Math.max(8 - baseLeft, curX));
+        const clampedY = Math.min(Math.max(8 - baseTop, window.innerHeight - rect.height - 8 - baseTop), Math.max(8 - baseTop, curY));
+        if (clampedX !== curX) petX.set(clampedX);
+        if (clampedY !== curY) petY.set(clampedY);
+      }
+      const nextRect = pet.getBoundingClientRect();
       petCenter.current = {
-        x: rect.left + rect.width * 0.59,
-        y: rect.top + rect.height * 0.44,
+        x: nextRect.left + nextRect.width * 0.59,
+        y: nextRect.top + nextRect.height * 0.44,
       };
     };
 
-    const checkDialogs = () => {
-      dialogOpenRef.current = Boolean(document.querySelector('[role="dialog"]'));
+    const syncPause = () => {
+      const hasDialog = Boolean(document.querySelector('[role="dialog"]'));
+      dialogOpenRef.current = hasDialog;
+      setPaused(hasDialog || document.hidden);
     };
-    checkDialogs();
-    const mo = new MutationObserver(checkDialogs);
+    syncPause();
+    const mo = new MutationObserver(syncPause);
     mo.observe(document.body, { childList: true, subtree: false });
+    document.addEventListener('visibilitychange', syncPause);
 
     const ro = new ResizeObserver(measure);
     if (petRef.current) ro.observe(petRef.current);
@@ -112,12 +131,11 @@ export function CloudCompanion() {
       unsubScroll();
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('resize', measure);
+      document.removeEventListener('visibilitychange', syncPause);
       window.clearTimeout(moodTimer.current);
       if (moveRaf.current) window.cancelAnimationFrame(moveRaf.current);
     };
-  }, [desktopOk, reduced, rawEyeX, rawEyeY, petY, scrollSpring]);
-
-  if (!desktopOk || reduced) return null;
+  }, [rawEyeX, rawEyeY, petX, petY, scrollSpring]);
 
   const triggerMood = () => {
     if (dragging || suppressClickRef.current) return;
@@ -197,6 +215,7 @@ export function CloudCompanion() {
         style={{ x: petX, y: petY }}
         className={styles.pet}
         data-dragging={dragging || undefined}
+        data-paused={paused || undefined}
         data-mood={mood}
       >
         <AnimatePresence>

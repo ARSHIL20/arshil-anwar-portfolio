@@ -27,8 +27,8 @@ export function ProjectGallery({ images, name }: { images: ProjectImage[]; name:
           <figcaption className="meta" aria-live="polite">{current.caption}{images.length > 1 && ` · ${index + 1} of ${images.length}`}</figcaption>
         </figure>
         {images.length > 1 && <div className={styles.galleryControls}>
-          <Button variant="icon" type="button" onClick={() => step(-1)} aria-label="Previous image"><ArrowLeft size={16} /></Button>
-          <Button variant="icon" type="button" onClick={() => step(1)} aria-label="Next image"><ArrowRight size={16} /></Button>
+          <Button variant="icon" type="button" onClick={() => step(-1)} aria-label="Previous image"><ArrowLeft size={16} aria-hidden="true" /></Button>
+          <Button variant="icon" type="button" onClick={() => step(1)} aria-label="Next image"><ArrowRight size={16} aria-hidden="true" /></Button>
         </div>}
       </DialogContent>
     </Dialog>

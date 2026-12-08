@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -32,11 +32,16 @@ export function ContactForm() {
     defaultValues: { name: '', email: '', subject: '', message: '', website: '' },
   });
   const [feedback, setFeedback] = useState<FeedbackState>();
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const copyTimerRef = useRef<number>(0);
+
+  useEffect(() => () => {
+    window.clearTimeout(copyTimerRef.current);
+  }, []);
 
   async function submit(values: ContactMessage) {
     setFeedback(undefined);
-    setCopied(false);
+    setCopied('idle');
     const subjectLine = `[Portfolio] ${values.subject}`;
     const bodyText = `Hi Arshil,\n\n${values.message}\n\nBest regards,\n${values.name} (${values.email})`;
     const mailtoHref = profile.email
@@ -56,7 +61,7 @@ export function ContactForm() {
         body: JSON.stringify(values),
         signal: AbortSignal.timeout(12000),
       });
-      const result = await response.json() as { ok?: boolean; error?: string };
+      const result = await response.json().catch(() => ({})) as { ok?: boolean; error?: string };
       if (response.ok && result.ok) {
         reset();
         setFeedback({ status: 'sent', text: 'Your message has been sent.' });
@@ -77,7 +82,7 @@ export function ContactForm() {
     } catch {
       setFeedback({
         status: 'handoff',
-        text: 'Your message is ready to send — choose Gmail, your Email App, or Copy below.',
+        text: 'Could not reach the message service right now. You can retry, or send directly via Gmail, your Email App, or Copy below.',
         gmailHref,
         mailtoHref,
         plainCopy,
@@ -86,13 +91,18 @@ export function ContactForm() {
   }
 
   const copyMessage = async () => {
-    if (!feedback?.plainCopy || !navigator.clipboard) return;
+    if (!feedback?.plainCopy) return;
+    if (!navigator.clipboard) {
+      setCopied('failed');
+      return;
+    }
     try {
       await navigator.clipboard.writeText(feedback.plainCopy);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
+      setCopied('copied');
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied('idle'), 2500);
     } catch {
-      setCopied(false);
+      setCopied('failed');
     }
   };
 
@@ -136,8 +146,8 @@ export function ContactForm() {
           )}
           {feedback.plainCopy && (
             <button type="button" className="pill outline" onClick={copyMessage}>
-              {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-              {copied ? 'Copied!' : 'Copy message'}
+              {copied === 'copied' ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+              {copied === 'copied' ? 'Copied!' : copied === 'failed' ? 'Clipboard unavailable' : 'Copy message'}
             </button>
           )}
         </div>

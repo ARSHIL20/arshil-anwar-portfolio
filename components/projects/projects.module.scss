@@ -111,7 +111,7 @@
 
 .filters { display: flex; flex-wrap: wrap; gap: .8rem 1.1rem; margin-block-end: 1.4rem; }
 .filters label { display: grid; gap: .38rem; width: min(13.5rem, 100%); font-size: .82rem; font-weight: 750; }
-.filters select { border: 1px solid var(--line); background: var(--raised); border-radius: .65rem; min-height: 44px; padding: .55rem; }
+.filters select { border: 1px solid var(--line); background: var(--raised); border-radius: .65rem; min-height: 44px; padding: .55rem; font-size: 1rem; }
 
 .archive { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 1.4rem; align-items: stretch; }
 .minorCard {

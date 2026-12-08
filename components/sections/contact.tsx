@@ -1,7 +1,9 @@
+import dynamic from 'next/dynamic';
 import { ArrowDownToLine, ArrowUpRight, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { profile } from '@/data/profile';
-import { ContactForm } from './contact-form';
 import styles from './contact.module.scss';
+
+const ContactForm = dynamic(() => import('./contact-form').then((m) => m.ContactForm));
 
 export function Contact() {
   return (

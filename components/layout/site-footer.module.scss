@@ -1,7 +1,7 @@
-.footer { background: var(--paper); padding-block: 1rem 1.55rem; }
+.footer { background: var(--paper); padding: 1rem max(0px, env(safe-area-inset-right)) max(1.55rem, env(safe-area-inset-bottom)) max(0px, env(safe-area-inset-left)); }
 .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.3rem; }
 .identity { display: flex; gap: .8rem; align-items: center; }
-.brand { font-family: var(--font-display), serif; font-size: 2.3rem; letter-spacing: -.1em; text-decoration: none; min-height: 44px; }
+.brand { font-family: var(--font-display), serif; font-size: 2.3rem; letter-spacing: -.1em; text-decoration: none; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .brand span { color: var(--accent); }
 .footer nav { display: flex; flex-wrap: wrap; gap: .1rem 1.2rem; }
 .footer nav a, .inner > a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .85rem; }

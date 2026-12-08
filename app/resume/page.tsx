@@ -3,9 +3,25 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowDownToLine, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { SiteHeader } from '@/components/layout/site-header';
-import { profile } from '@/data/profile';
+import { profile, siteUrl } from '@/data/profile';
 
-export const metadata: Metadata = { title: 'Resume' };
+const resumeUrl = siteUrl();
+const resumeCanonical = resumeUrl ? new URL('/resume', resumeUrl).toString() : undefined;
+export const metadata: Metadata = {
+  title: 'Resume',
+  description: 'Curriculum vitae and PDF resume for Arshil Anwar — Full-Stack Developer and third-year BCA student.',
+  ...(resumeCanonical ? { alternates: { canonical: resumeCanonical } } : {}),
+  openGraph: {
+    title: 'Resume | Arshil Anwar',
+    description: 'Curriculum vitae and PDF resume for Arshil Anwar.',
+    ...(resumeCanonical ? { url: resumeCanonical } : {}),
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Resume | Arshil Anwar',
+    description: 'Curriculum vitae and PDF resume for Arshil Anwar.',
+  },
+};
 
 export default function ResumePage() {
   if (!profile.resume) notFound();

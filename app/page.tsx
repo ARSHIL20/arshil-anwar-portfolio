@@ -17,7 +17,16 @@ const origin = siteUrl();
 export const metadata: Metadata = origin ? { alternates: { canonical: origin } } : {};
 const person = {
   '@context': 'https://schema.org', '@type': 'Person',
-  name: profile.name, jobTitle: profile.roles[0],
+  name: profile.name,
+  jobTitle: profile.roles[0],
+  description: profile.objective,
+  alumniOf: 'United Institute of Management, Prayagraj',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Prayagraj',
+    addressRegion: 'Uttar Pradesh',
+    addressCountry: 'IN',
+  },
   sameAs: [profile.github, profile.linkedin].filter(Boolean),
   ...(origin ? { url: origin.toString() } : {}),
 };

@@ -3,15 +3,15 @@
 import dynamic from 'next/dynamic';
 import { ArrowDown, ArrowDownToLine, ArrowUpRight, Github } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
-import { motion } from 'motion/react';
-import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { profile } from '@/data/profile';
-import FluidType from '@/components/ui/fluid-type';
 import styles from './hero.module.scss';
 
+const FluidType = dynamic(() => import('@/components/ui/fluid-type'), { ssr: false });
+const preloadElias = () => {
+  void import('@/components/scenes/elias-portfolio');
+};
 const EliasPortfolio = dynamic(() => import('@/components/scenes/elias-portfolio'), {
   loading: () => <p role="status">Loading the introduction…</p>,
   ssr: false,
@@ -19,44 +19,54 @@ const EliasPortfolio = dynamic(() => import('@/components/scenes/elias-portfolio
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const reduced = useSafeReducedMotion();
-  const [fluidEnabled, setFluidEnabled] = useState(false);
+  const [finePointer, setFinePointer] = useState(false);
+  const [fluidEligible, setFluidEligible] = useState<boolean | null>(null);
+  const [fluidActive, setFluidActive] = useState(false);
+  const [fluidPainted, setFluidPainted] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    const check = () => {
-      if (!media.matches) {
-        setFluidEnabled(false);
-        return;
-      }
-      const probe = document.createElement('canvas').getContext('webgl2');
-      setFluidEnabled(Boolean(probe?.getExtension('EXT_color_buffer_float')));
-      probe?.getExtension('WEBGL_lose_context')?.loseContext();
+    const sync = () => {
+      setFinePointer(media.matches);
+      if (!media.matches) setFluidActive(false);
     };
-    check();
-    media.addEventListener('change', check);
-    const preload = window.setTimeout(() => { void import('@/components/scenes/elias-portfolio'); }, 120);
+    sync();
+    media.addEventListener('change', sync);
     return () => {
-      window.clearTimeout(preload);
-      media.removeEventListener('change', check);
+      media.removeEventListener('change', sync);
     };
   }, []);
 
+  const activateFluid = () => {
+    if (!finePointer || fluidActive || fluidEligible === false) return;
+    if (fluidEligible === null) {
+      const probe = document.createElement('canvas').getContext('webgl2');
+      const ok = Boolean(probe?.getExtension('EXT_color_buffer_float'));
+      probe?.getExtension('WEBGL_lose_context')?.loseContext();
+      setFluidEligible(ok);
+      if (!ok) return;
+    }
+    setFluidActive(true);
+  };
+
   useEffect(() => {
-    const match = gsap.matchMedia();
-    match.add('(prefers-reduced-motion: no-preference)', () => {
-      const scope = ref.current;
-      if (!scope) return;
-      const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      timeline.fromTo(scope.querySelector('[data-name-reveal]'), { yPercent: 18, opacity: 0 }, {
-        yPercent: 0, opacity: 1, duration: .75, clearProps: 'transform,opacity',
-      });
-      timeline.fromTo(scope.querySelectorAll('[data-hero-detail]'), { y: 14, opacity: 0 }, {
-        y: 0, opacity: 1, duration: .65, stagger: .07, clearProps: 'transform,opacity',
-      }, .18);
-    });
-    return () => match.revert();
-  }, []);
+    if (!fluidActive || fluidEligible !== true) {
+      setFluidPainted(false);
+      return;
+    }
+    let checks = 0;
+    const checkCanvas = window.setInterval(() => {
+      checks += 1;
+      const el = ref.current?.querySelector('canvas');
+      if (el && el.width > 0) {
+        setFluidPainted(true);
+        window.clearInterval(checkCanvas);
+      } else if (checks >= 50) {
+        window.clearInterval(checkCanvas);
+      }
+    }, 80);
+    return () => window.clearInterval(checkCanvas);
+  }, [fluidActive, fluidEligible]);
 
   return (
     <section
@@ -70,19 +80,25 @@ export function Hero() {
           {profile.roles.map((role) => <span key={role}>{role}</span>)}
         </div>
 
-        <div className={styles.nameGlassStage} data-fluid={fluidEnabled || undefined} data-name-reveal>
+        <div
+          className={styles.nameGlassStage}
+          data-fluid={fluidPainted || undefined}
+          data-name-reveal
+          onPointerEnter={activateFluid}
+          onPointerMove={activateFluid}
+        >
           <h1
             id="hero-name"
-            className={fluidEnabled ? 'visually-hidden' : styles.name}
+            className={fluidPainted ? 'visually-hidden' : styles.name}
           >
             Arshil <em>Anwar</em>
           </h1>
-          {fluidEnabled && (
+          {finePointer && fluidEligible && fluidActive && (
             <div className={styles.fluidOverlay} aria-hidden="true">
               <FluidType
                 lines={['Arshil Anwar']}
-                colors={['#0d5696', '#67befa', '#ffffff', '#1c7cd1']}
-                outline="rgba(255, 255, 255, 0.78)"
+                colors={['#083b6e', '#1a75cc', '#dff2ff', '#0c5499']}
+                outline="rgba(255, 255, 255, 0.94)"
                 spill={0.13}
                 linger={0.85}
                 swirl={0.75}
@@ -95,21 +111,21 @@ export function Hero() {
 
         <p className={styles.strap} data-hero-detail>{profile.summary}</p>
         <div className={styles.actions} data-hero-detail>
-          <motion.a href="#projects" className={styles.cta} whileHover={!reduced ? { y: -2, scale: 1.02 } : undefined} whileTap={!reduced ? { scale: .965 } : undefined} transition={{ type: 'spring', stiffness: 420, damping: 24 }}>
+          <a href="#projects" className={styles.cta}>
             Explore my work <ArrowUpRight size={17} aria-hidden="true" />
-          </motion.a>
-          {profile.resume && <Button asChild variant="outline" className={styles.intro}><a href="/resume">View resume <ArrowDownToLine size={16} /></a></Button>}
+          </a>
+          {profile.resume && <Button asChild variant="outline" className={styles.intro}><a href="/resume">View resume <ArrowDownToLine size={16} aria-hidden="true" /></a></Button>}
           <Dialog>
             <DialogTrigger asChild>
-              <motion.button
+              <button
                 type="button"
                 className={`pill outline ${styles.intro}`}
-                whileHover={!reduced ? { y: -2, scale: 1.02 } : undefined}
-                whileTap={!reduced ? { scale: .965 } : undefined}
-                transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                onPointerEnter={preloadElias}
+                onFocus={preloadElias}
+                onTouchStart={preloadElias}
               >
                 Meet Arshil <ArrowUpRight size={15} aria-hidden="true" />
-              </motion.button>
+              </button>
             </DialogTrigger>
             <DialogContent className={styles.introDialog} data-lenis-prevent>
               <DialogTitle className="heading">Meet Arshil</DialogTitle>

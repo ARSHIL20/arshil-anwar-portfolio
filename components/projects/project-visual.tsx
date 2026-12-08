@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { Compass, Gamepad2, GraduationCap, HeartPulse, Layers, ShieldCheck, Wallet, Workflow } from 'lucide-react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
@@ -30,6 +30,12 @@ export function ProjectVisual({ project, priority = false }: { project: MajorPro
   const moveRaf = useRef(0);
   const movePos = useRef({ x: 0, y: 0 });
   const [tilted, setTilted] = useState(false);
+  const [imgFailed, setImgFailed] = useState(false);
+  const showCover = Boolean(cover) && !imgFailed;
+
+  useEffect(() => () => {
+    if (moveRaf.current) window.cancelAnimationFrame(moveRaf.current);
+  }, []);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 170, damping: 22 });
@@ -100,15 +106,15 @@ export function ProjectVisual({ project, priority = false }: { project: MajorPro
       className={styles.visual}
       data-project-key={project.key}
       data-hovered={tilted || undefined}
-      aria-hidden={cover ? undefined : true}
+      aria-hidden={showCover ? undefined : true}
       onPointerEnter={onEnter}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       onPointerDown={onPointerDown}
       style={tilted && !reduced ? { rotateX, rotateY, transformPerspective: 1100 } : undefined}
     >
-      {cover ? (
-        <Image src={cover.src} alt={cover.alt} fill priority={priority} sizes="(max-width: 760px) 92vw, 55vw" />
+      {showCover && cover ? (
+        <Image src={cover.src} alt={cover.alt} fill priority={priority} sizes="(max-width: 760px) 92vw, 55vw" onError={() => setImgFailed(true)} />
       ) : (
         <div className={styles.projectGraphic}>
           <Icon strokeWidth={0.9} size={104} />

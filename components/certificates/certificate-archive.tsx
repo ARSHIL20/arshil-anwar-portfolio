@@ -26,7 +26,7 @@ function Folder({ group, image, onSelect }: { group: CertificateGroup; image: st
       if (!entry.isIntersecting) return;
       setReady(true);
       visibility.disconnect();
-    }, { rootMargin: '1200px' });
+    }, { rootMargin: '950px' });
     visibility.observe(element);
     return () => { observer.disconnect(); visibility.disconnect(); };
   }, []);
@@ -38,7 +38,7 @@ function Folder({ group, image, onSelect }: { group: CertificateGroup; image: st
           label={group.label} tone="light" width={width} labelPlacement="bottom-left"
           meta={`${group.certificates.length} ${group.certificates.length === 1 ? 'document' : 'documents'}`}
           image={image}
-          action="none" appear={true} appearDelay={80}
+          action="none" appear={false}
           files={group.certificates.map((entry) => ({ name: entry.title, meta: entry.issuer, image: entry.tile }))}
           onFileSelect={(_, index) => { const selected = group.certificates[index]; if (selected) onSelect(selected); }}
         />}

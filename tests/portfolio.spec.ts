@@ -164,12 +164,39 @@ test('missing routes, resume, robots, sitemap and social image respond correctly
   await expect(page.getByRole('heading', { name: 'Resume' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Back to portfolio' })).toHaveAttribute('href', '/');
   await expect(page.getByRole('link', { name: 'Download PDF' })).toHaveAttribute('href', '/Arshil-Anwar-Resume.pdf');
+  const resumeMainLayout = await page.locator('#main-content').evaluate((main) => {
+    const h1 = main.querySelector('h1');
+    const back = main.querySelector('.resume-back');
+    if (!h1 || !back) return null;
+    return { mainX: main.getBoundingClientRect().x, h1X: h1.getBoundingClientRect().x, backX: back.getBoundingClientRect().x };
+  });
+  expect(resumeMainLayout).toBeTruthy();
+  expect(resumeMainLayout!.h1X - resumeMainLayout!.mainX).toBeGreaterThanOrEqual(16);
+  expect(resumeMainLayout!.backX - resumeMainLayout!.mainX).toBeGreaterThanOrEqual(16);
+
+  const homeResponse = await request.get('/');
+  expect(homeResponse.headers()['x-content-type-options']).toBe('nosniff');
+  expect(homeResponse.headers()['x-frame-options']).toBe('SAMEORIGIN');
+  expect(homeResponse.headers()['content-security-policy']).toContain("default-src 'self'");
+  expect(homeResponse.headers()['content-security-policy']).not.toContain("'unsafe-eval'");
+
+  await page.goto('/projects/bis-saathi');
+  await expect(page.getByRole('link', { name: 'Live demo' })).toHaveAttribute('rel', /noopener/);
+  await expect(page.getByRole('link', { name: 'View source' })).toHaveAttribute('rel', /noopener/);
+
+  await page.goto('/projects/chaos-click');
+  await expect(page.getByRole('heading', { level: 1, name: /Chaos Click/ })).toBeVisible();
+
   for (const path of ['/Arshil-Anwar-Resume.pdf', '/sitemap.xml', '/robots.txt', '/opengraph-image.jpg', '/icon.png']) {
     expect((await request.get(path)).ok()).toBe(true);
   }
 });
 
-for (const [width, height] of [[320, 640], [375, 812], [390, 844], [430, 932], [768, 1024], [1024, 768], [1280, 850], [1440, 900], [1920, 1080], [844, 390]]) {
+for (const [width, height] of [
+  [320, 568], [360, 800], [375, 812], [390, 844], [393, 852], [412, 915], [430, 932], [480, 854],
+  [540, 720], [600, 960], [640, 360], [667, 375], [768, 1024], [820, 1180], [844, 390], [912, 1368],
+  [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1536, 864], [1920, 1080], [2560, 1440], [3440, 1440], [3840, 2160],
+]) {
   test(`layout fits ${width} × ${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -178,17 +205,38 @@ for (const [width, height] of [[320, 640], [375, 812], [390, 844], [430, 932], [
     await expect(page.locator('h1')).toBeVisible();
     const full = await page.locator('body').evaluate((body) => body.scrollWidth);
     expect(full).toBeLessThanOrEqual(width);
-    const heading = await page.locator('h1').evaluate((el) => {
-      const r = el.getBoundingClientRect();
-      return { x: r.x, width: r.width, height: r.height };
-    });
-    expect(heading.height > 0 && heading.x >= 0 && heading.x + heading.width <= width + 1).toBeTruthy();
+    const bounds = await page.evaluate((vw) => {
+      const h1 = document.querySelector('h1');
+      const r = h1?.getBoundingClientRect();
+      const overflowingLinks = [...document.querySelectorAll('#home a, #home button, #contact input, #contact textarea')].filter((el) => {
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || el.closest('.visually-hidden')) return false;
+        const b = el.getBoundingClientRect();
+        return b.width > 0 && (b.right > vw + 1 || b.left < -1);
+      }).length;
+      return { h1Ok: Boolean(r && r.height > 0 && r.x >= 0 && r.x + r.width <= vw + 1), overflowingLinks };
+    }, width);
+    expect(bounds.h1Ok).toBeTruthy();
+    expect(bounds.overflowingLinks).toBe(0);
   });
 }
 
-test('home and case study pass automated WCAG A/AA checks', async ({ page }) => {
+test('contact form handles offline network failure without false success', async ({ page }) => {
+  await page.route('**/api/contact', (route) => route.abort());
+  await page.goto('/#contact', { waitUntil: 'networkidle' });
+  await page.getByRole('textbox', { name: 'Full name' }).fill('Network Test');
+  await page.getByRole('textbox', { name: 'Email address' }).fill('net@example.com');
+  await page.getByRole('textbox', { name: 'Subject' }).fill('Offline Fallback');
+  await page.getByRole('textbox', { name: 'Message', exact: true }).fill('Testing graceful offline fallback behavior.');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Could not reach the message service' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Send via Gmail/ })).toBeVisible();
+  await expect(page.getByText('Your message has been sent.')).toHaveCount(0);
+});
+
+test('home, case study, and resume pass automated WCAG A/AA checks', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const path of ['/', '/projects/bis-saathi']) {
+  for (const path of ['/', '/projects/bis-saathi', '/resume']) {
     await page.goto(path);
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(result.violations.map(({ id, nodes }) => ({ id, nodes: nodes.map(({ target }) => target) }))).toEqual([]);
