@@ -1,0 +1,44 @@
+.grids { display: grid; gap: 2.15rem; min-width: 0; }
+.grids > div { min-width: 0; }
+.grids h3 { font-size: clamp(1.38rem, 2vw, 1.75rem); font-weight: 800; margin-block-end: .85rem; }
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.25rem; min-width: 0; }
+.group {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line); padding: .65rem 1.05rem 1rem; border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--raised) 0%, var(--surface) 100%);
+  min-width: 0; max-width: 100%; overflow-x: clip; overflow-y: visible;
+  transition: border-color .28s var(--ease), box-shadow .28s var(--ease);
+}
+.group:hover {
+  border-color: var(--pantone-sky);
+  box-shadow: 0 14px 30px -18px rgba(13, 91, 145, .28);
+}
+.folder { min-height: 266px; padding-top: 2.25rem; display: grid; place-items: center; overflow: visible; }
+.folder :global(.gf-root:hover),
+.folder :global(.gf-root:focus-within) {
+  --gf-hinge: -22deg !important;
+  --gf-lift: -115px !important;
+  --gf-spread: 38px !important;
+  --gf-fan: 4.5deg !important;
+  --gf-stack: 24px !important;
+}
+.folder :global(.gf-root[data-open]) {
+  --gf-hinge: -30deg !important;
+  --gf-lift: -168px !important;
+  --gf-spread: 56px !important;
+  --gf-fan: 6.5deg !important;
+  --gf-stack: 34px !important;
+}
+.list { border-top: 1px solid var(--line); padding-top: .65rem; font-size: 1.04rem; }
+.list summary { min-height: 36px; font-weight: 750; font-size: 1.04rem; }
+.list ul { list-style: none; margin: .25rem 0 0; padding: 0; }
+.list button { min-height: 44px; text-align: left; background: transparent; border: 0; padding: .35rem .1rem; font-size: 1rem; }
+.pendingNote { border-top: 1px solid var(--line); padding-top: .75rem; font-size: 1.02rem; color: var(--muted); line-height: 1.55; }
+.pendingNote a { margin-top: .2rem; color: var(--ink); }
+.dialog { width: min(95vw, 62rem); }
+.dialog h2 { font-family: var(--font-display), serif; font-size: clamp(2.2rem, 4.5vw, 3.9rem); font-weight: 400; line-height: 1; }
+.links { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1rem; }
+.preview { overflow: auto; max-height: 54dvh; background: var(--surface); border-radius: .6rem; }
+.preview img { width: 100%; height: auto; object-fit: contain; }
+.preview[data-zoom] img { width: 155%; max-width: none; }

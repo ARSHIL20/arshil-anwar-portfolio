@@ -1,0 +1,153 @@
+.split { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(1.6rem, 6.5vw, 6.5rem); }
+.split h2 { font-size: clamp(3.15rem, 7vw, 7.1rem); margin-block: .8rem 1rem; text-wrap: initial; }
+.split h2 em { color: var(--accent); }
+.timeline { border-block-start: 1px solid var(--line); }
+.timeline details { border-block-end: 1px solid var(--line); padding: 0 0 .25rem; transition: background .25s var(--ease); }
+.timeline details:hover { background: color-mix(in srgb, var(--surface) 45%, transparent); }
+.timeline summary { display: flex; justify-content: space-between; align-items: center; gap: .9rem; padding-block: 1.05rem; list-style: none; min-height: 58px; transition: color .24s var(--ease); }
+.timeline summary:hover { color: var(--accent); }
+.timeline summary::-webkit-details-marker { display: none; }
+.timeline summary strong { display: block; margin-top: .4rem; font-size: clamp(1.16rem, 1.5vw, 1.38rem); }
+.timeline summary svg { transition: transform .3s var(--spring); }
+.timeline details[open] summary svg { transform: rotate(45deg); }
+.timeline details > p { margin: .15rem 0 .65rem; }
+.timeline a { min-height: 44px; font-size: .95rem; }
+
+.education { background: var(--surface); }
+.eduIntro { display: grid; gap: .6rem; align-content: start; }
+.courseworkPanel {
+  margin-top: 1.15rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--raised);
+  display: grid;
+  gap: .85rem;
+}
+.courseworkMeta { display: flex; align-items: center; gap: .85rem; }
+.courseworkSub { font-size: .96rem; font-weight: 600; color: var(--ink); margin-top: .18rem; }
+.courseworkPanel h4 { margin: .1rem 0 0; font-size: clamp(1.06rem, 1.3vw, 1.2rem); font-weight: 750; }
+.courseworkPanel ul { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; margin: 0; }
+.courseworkPanel li {
+  border: 1px solid var(--line);
+  border-radius: 10rem;
+  padding: .46rem .86rem;
+  font-size: clamp(.92rem, 1.08vw, 1rem);
+  background: var(--surface);
+  transition: transform .25s var(--spring), border-color .25s var(--ease), background .25s var(--ease);
+}
+.courseworkPanel li:hover {
+  transform: translateY(-2px);
+  border-color: var(--pantone-sky);
+  background: var(--accent-soft);
+}
+.school { display: grid; gap: .75rem; align-content: start; }
+.schoolIcon {
+  width: 46px; height: 46px; flex-shrink: 0; color: var(--accent); display: grid; place-items: center;
+  background: var(--accent-soft); border: 1px solid var(--line); border-radius: 50%;
+  transition: transform .45s var(--spring);
+}
+.education:hover .schoolIcon { transform: rotate(360deg) scale(1.05); }
+
+.eduLines {
+  display: grid;
+  border-block-start: 1px solid var(--line);
+}
+.eduRow {
+  display: grid;
+  gap: .36rem;
+  padding-block: 1.08rem;
+  border-block-end: 1px solid var(--line);
+  transition: transform .28s var(--spring), padding-inline-start .28s var(--spring), border-color .28s var(--ease);
+}
+.eduRow:hover {
+  padding-inline-start: .6rem;
+  border-block-end-color: var(--pantone-sky);
+}
+.eduTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .4rem 1.1rem;
+}
+.eduRow h3 {
+  font-family: var(--font-body), sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.36rem, 2.05vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.eduPeriod {
+  font-family: var(--font-code), monospace;
+  font-size: clamp(.92rem, 1.15vw, 1.04rem);
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.eduInst {
+  font-size: clamp(1.1rem, 1.42vw, 1.28rem);
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ink);
+}
+.eduDetail {
+  font-size: clamp(1rem, 1.26vw, 1.16rem);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.hackathonHead {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: end;
+  gap: 1.5rem 3rem;
+  margin-block-end: clamp(1.75rem, 3.8vw, 2.8rem);
+}
+.hackathonHead h2 { font-size: clamp(3rem, 6.2vw, 5.8rem); margin-block: .65rem 0; }
+.hackathonHead h2 em { color: var(--accent); }
+.hackathonHead .lede { justify-self: end; max-width: 30rem; }
+.eventsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.05rem, 2.2vw, 1.65rem);
+}
+.eventCard {
+  display: flex;
+  flex-direction: column;
+  gap: .68rem;
+  padding: clamp(1.15rem, 2.4vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--pantone-sky);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--raised) 0%, var(--surface) 100%);
+  transition: transform .28s var(--spring), border-color .28s var(--ease), box-shadow .28s var(--ease);
+}
+.eventCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--pantone-sky);
+  box-shadow: 0 18px 34px -22px rgba(13, 91, 145, .36);
+}
+.eventCard h3 { font-family: var(--font-display), serif; font-size: clamp(1.75rem, 2.5vw, 2.45rem); font-weight: 400; line-height: 1.02; margin-top: .15rem; }
+.brief { font-weight: 700; font-size: clamp(.98rem, 1.18vw, 1.1rem); color: var(--ink); }
+.eventCard .lede { font-size: clamp(.94rem, 1.08vw, 1.02rem); line-height: 1.55; }
+.eventCard dl {
+  display: grid;
+  gap: .55rem;
+  margin: auto 0 0;
+  padding-top: .85rem;
+  border-top: 1px solid var(--line);
+  font-size: clamp(.9rem, 1.05vw, .98rem);
+}
+.eventCard dt { font-weight: 800; color: var(--ink); }
+.eventCard dd { margin: .15rem 0 0; color: var(--muted); }
+
+@media (max-width: 960px) {
+  .hackathonHead { grid-template-columns: 1fr; }
+  .hackathonHead .lede { justify-self: start; }
+  .eventsGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .eduTop { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .education:hover .schoolIcon, .eduRow:hover, .school li:hover { transform: none; }
+}

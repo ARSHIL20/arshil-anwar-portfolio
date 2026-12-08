@@ -1,0 +1,160 @@
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url('../../styles/fonts/host-grotesk.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+.hero {
+  min-height: 100svh; position: relative; display: grid; place-items: center; color: #f8fcff;
+  padding: clamp(5.75rem, 13vh, 9rem) var(--gutter) clamp(7rem, 15vh, 10rem);
+  isolation: isolate;
+  overflow-x: clip;
+}
+.hero :focus-visible { outline-color: #e7fbff; }
+.middle {
+  width: 100%;
+  max-width: 100%;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.identity {
+  display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .25rem 0;
+  text-shadow: 0 2px 12px rgba(10, 48, 82, 0.55); font-family: var(--font-code), monospace; font-size: clamp(.6rem, .94vw, .76rem);
+  line-height: 1.6; letter-spacing: .105em; text-transform: uppercase; font-weight: 500;
+}
+.identity span + span::before { content: '·'; display: inline-block; margin-inline: clamp(.35rem, 1.25vw, 1rem); color: #d8f4ff; }
+
+.nameGlassStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(92vw, 56rem);
+  min-height: clamp(5.8rem, 9.5vw, 9.2rem);
+  margin-inline: auto;
+  margin-block: .2rem .4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+.nameGlassStage::before {
+  content: '';
+  position: absolute;
+  inset: -18% -8%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(closest-side at 50% 52%, rgba(9, 46, 84, 0.20) 0%, rgba(12, 62, 110, 0.07) 58%, transparent 100%);
+}
+
+.name {
+  font-family: 'Host Grotesk', var(--font-display), Georgia, sans-serif;
+  font-size: clamp(2.2rem, 7.6vw, 6.8rem);
+  font-weight: 800; line-height: .95; letter-spacing: -.035em; white-space: nowrap;
+  padding: .08em .04em;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.72);
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.22);
+  -webkit-text-stroke: 1.35px rgba(255, 255, 255, 0.88);
+  text-shadow: 0 10px 28px rgba(8, 42, 78, 0.36);
+  transition: -webkit-text-fill-color .45s var(--ease), text-shadow .45s var(--ease), opacity .3s var(--ease);
+}
+.name:hover {
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.42);
+  text-shadow: 0 12px 34px rgba(8, 42, 78, 0.48);
+}
+.name em {
+  font-style: normal;
+  font-weight: 800; margin-inline-start: .04em;
+  -webkit-text-fill-color: rgba(235, 248, 255, 0.32);
+  -webkit-text-stroke: 1.35px rgba(255, 255, 255, 0.94);
+}
+
+.fluidOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  pointer-events: auto;
+}
+
+.fluidName {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-family: 'Host Grotesk', var(--font-body), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.fluidName canvas {
+  display: block;
+}
+
+.strap { font-size: clamp(.91rem, 1.45vw, 1.2rem); margin: .25rem auto 1.65rem; font-weight: 650; max-width: 24rem; text-shadow: 0 2px 12px rgba(10, 48, 82, 0.58); }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; }
+.cta {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: .9rem; min-height: 48px;
+  border-radius: 10rem; padding: .72rem 1.25rem .72rem 1.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(212, 238, 255, 0.94) 100%);
+  color: #093257;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  font-size: .88rem; font-weight: 800; text-decoration: none;
+  box-shadow: 0 12px 30px rgba(10, 52, 88, 0.34), inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 0 1px rgba(189, 224, 254, 0.35);
+  transition: background .28s var(--ease), box-shadow .28s var(--ease), transform .24s var(--spring);
+}
+.cta::after {
+  content: ''; position: absolute; inset: -40% -20%; pointer-events: none;
+  background: linear-gradient(108deg, transparent 35%, rgba(118, 181, 232, .38) 50%, transparent 65%);
+  transform: translateX(-115%); transition: transform .6s var(--ease);
+}
+.cta:hover::after { transform: translateX(115%); }
+.cta svg { transition: transform .28s var(--spring); }
+.cta:hover {
+  background: #ffffff;
+  box-shadow: 0 18px 36px rgba(10, 52, 88, 0.44), 0 0 22px rgba(189, 224, 254, 0.65);
+}
+.cta:hover svg { transform: translate(3px, -3px); }
+.actions .intro {
+  min-height: 48px; padding-inline: 1.2rem;
+  background: rgba(14, 72, 118, 0.52); border-color: rgba(235, 248, 255, 0.58); color: #f6fcff;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.actions .intro:hover { background: rgba(12, 60, 99, 0.78); border-color: rgba(255, 255, 255, 0.85); color: #ffffff; }
+.bottom {
+  position: absolute; inset: auto var(--gutter) 1.3rem; display: grid; align-items: center; grid-template-columns: 1fr auto 1fr;
+  border-block-start: 1px solid rgba(237, 247, 255, 0.42); padding-block-start: .45rem;
+  font-family: var(--font-code), monospace; font-size: .675rem; letter-spacing: .05em;
+  text-shadow: 0 1px 8px rgba(10, 48, 82, 0.45);
+}
+.scroll, .links a {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; text-decoration: none;
+  transition: color .24s var(--ease), transform .24s var(--spring);
+}
+.scroll:hover, .links a:hover { color: #d6f1ff; transform: translateY(-1px); }
+.scroll:active, .links a:active { transform: scale(.95); }
+.links { justify-self: end; display: flex; gap: .25rem; }
+.links a { padding: .3rem .70rem; min-width: 44px; }
+.introDialog { width: min(98vw, 80rem); }
+.introDialog > h2 { font-size: clamp(3rem, 7vw, 6.5rem); margin-bottom: .25rem; }
+@media (max-width: 640px) {
+  .hero { min-height: max(32rem, 100svh); }
+  .identity { max-width: 24rem; margin-inline: auto; letter-spacing: .04em; }
+  .nameGlassStage { min-height: clamp(3.6rem, 11vw, 5.5rem); padding: 0; }
+  .name { font-size: clamp(2rem, 9.6vw, 3.8rem); -webkit-text-stroke: 1.15px rgba(255, 255, 255, 0.9); }
+  .name em { -webkit-text-stroke: 1.15px rgba(255, 255, 255, 0.98); }
+  .strap { max-width: 16rem; }
+  .bottom { grid-template-columns: 1fr auto; }
+  .location { display: none; }
+}
+@media (max-width: 365px) { .cta, .actions .intro { padding-inline: .86rem; font-size: .77rem; gap: .4rem; } }
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { min-height: 33rem; padding-block: 5rem 6.5rem; }
+  .name { font-size: clamp(4.2rem, 11.2vw, 7.6rem); }
+}

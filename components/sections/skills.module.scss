@@ -1,0 +1,34 @@
+.section { background: var(--surface); }
+.head { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: end; margin-bottom: clamp(2rem, 5vw, 4rem); }
+.head h2 { margin-block-start: 1rem; }
+.head p:last-child { max-width: 23rem; }
+.tabs { display: grid; grid-template-columns: minmax(11rem, .75fr) minmax(0, 2fr); border-block: 1px solid var(--line); }
+.list { display: grid; gap: 0; align-content: start; }
+.trigger {
+  text-align: start; border: 0; border-block-end: 1px solid var(--line); background: none; min-height: 56px; padding: .85rem .95rem;
+  display: flex; align-items: center; gap: .75rem; font-weight: 750;
+  transition: background .26s var(--ease), color .26s var(--ease), padding-inline-start .26s var(--spring), transform .16s var(--ease);
+}
+.trigger svg { transition: transform .42s var(--spring); }
+.trigger:hover svg, .trigger[data-state='active'] svg { transform: rotateY(180deg) scale(1.1); color: var(--accent); }
+.trigger:active { transform: scale(.985); }
+.trigger:last-child { border-block-end: 0; }
+.trigger[data-state='active'], .trigger:hover { background: var(--accent-soft); color: var(--ink); padding-inline-start: 1.2rem; }
+.panel { padding: clamp(1.25rem, 4vw, 3rem); border-inline-start: 1px solid var(--line); }
+.panel h3 { font-size: 1.15rem; margin-block-end: .75rem; }
+.panel p { max-width: 42ch; }
+.panel a { margin-block-start: .8rem; font-size: .85rem; }
+.stack { list-style: none; display: flex; flex-wrap: wrap; gap: .55rem; padding: 0; margin-block: 1.25rem; }
+.stack li {
+  border: 1px solid var(--line); border-radius: 9rem; padding: .5rem .78rem; font-size: .83rem; font-weight: 650;
+  background: var(--raised);
+  transition: transform .24s var(--spring), border-color .24s var(--ease), background .24s var(--ease);
+}
+.stack li:hover { transform: translateY(-2px); border-color: var(--pantone-sky); background: var(--accent-soft); }
+@media (max-width: 720px) {
+  .head { grid-template-columns: 1fr; gap: .75rem; }
+  .tabs { grid-template-columns: 1fr; }
+  .list { display: flex; flex-wrap: wrap; gap: .4rem; padding: .55rem 0; overflow-x: visible; }
+  .trigger, .trigger:last-child { min-height: 44px; white-space: nowrap; border: 1px solid var(--line); border-radius: 10rem; padding: .48rem .85rem; font-size: .85rem; }
+  .panel { border-inline-start: 0; padding-inline: .15rem; }
+}

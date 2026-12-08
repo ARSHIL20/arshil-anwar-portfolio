@@ -1,0 +1,17 @@
+.heading {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(3.4rem, 8vw, 8.8rem);
+  line-height: .91;
+  font-weight: 400;
+  letter-spacing: -.044em;
+  text-wrap: balance;
+}
+.heading em { font-weight: 400; }
+.kicker, .meta {
+  font-family: var(--font-code), monospace;
+  font-size: clamp(.86rem, 1.05vw, .98rem);
+  letter-spacing: .065em;
+  line-height: 1.55;
+}
+.kicker { text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.lede { color: var(--muted); line-height: 1.72; font-size: clamp(1.05rem, 1.42vw, 1.3rem); }

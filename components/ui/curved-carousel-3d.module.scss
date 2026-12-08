@@ -1,0 +1,139 @@
+.wrap {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1rem, 2.5vw, 1.85rem);
+  border-radius: calc(var(--radius) + .25rem);
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(208, 234, 253, 0.56) 100%);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  outline-offset: 4px;
+  touch-action: pan-y;
+}
+
+.stage {
+  position: relative;
+  height: clamp(275px, 34vw, 330px);
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.card {
+  position: absolute;
+  width: min(74vw, 290px);
+  height: clamp(235px, 29vw, 286px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: .75rem;
+  gap: .65rem;
+  text-align: left;
+  border-radius: 1rem;
+  border: 1px solid rgba(118, 181, 232, 0.55);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(224, 241, 252, 0.94) 100%);
+  box-shadow: 0 22px 44px -22px rgba(9, 44, 78, 0.35);
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.card[data-center] {
+  border-color: var(--accent);
+  box-shadow: 0 28px 54px -20px rgba(10, 66, 114, 0.45), 0 0 0 1px rgba(118, 181, 232, 0.45);
+}
+
+.media {
+  position: relative;
+  border-radius: .65rem;
+  overflow: hidden;
+  background: linear-gradient(145deg, #2b7dc2 0%, #76b5e8 58%, #bde0fe 100%);
+}
+
+.media img {
+  object-fit: cover;
+  object-position: center top;
+  transition: transform .45s var(--ease);
+}
+
+.card:hover .media img {
+  transform: scale(1.04);
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+}
+
+.badge {
+  position: absolute;
+  left: .5rem;
+  top: .5rem;
+  padding: .22rem .55rem;
+  border-radius: 99rem;
+  font-family: var(--font-code), monospace;
+  font-size: .64rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(9, 42, 74, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.cardCopy {
+  display: grid;
+  gap: .2rem;
+}
+
+.cardCopy h4 {
+  font-family: var(--font-body), sans-serif;
+  font-size: clamp(1.06rem, 1.35vw, 1.24rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .85rem 1.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: .95rem;
+}
+
+.meta {
+  display: grid;
+  gap: .2rem;
+  min-width: 0;
+  flex: 1 1 15rem;
+}
+
+.counter {
+  font-family: var(--font-code), monospace;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.caption {
+  font-size: 1.06rem;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+}
+
+@media (max-width: 640px) {
+  .stage { height: 270px; }
+}

@@ -1,0 +1,82 @@
+.sequence { position: relative; isolation: isolate; background: #4f9ede; overflow-x: clip; }
+.visual {
+  --sky-shift: 0%; --sky-scale: 1.04; --fog: 0;
+  position: sticky; top: 0; height: 100svh; min-height: 30rem; pointer-events: none;
+  overflow: hidden; overflow: clip;
+  background: linear-gradient(180deg, #2d86d4 0%, #76b5e8 54%, #bde0fe 100%);
+}
+.visual img { object-fit: cover; }
+.sky, .grade, .fog, .shaderCanvas, .cloudVeil { position: absolute; inset: 0; }
+.sky {
+  transform: translate3d(var(--drift-x, 0px), calc(var(--sky-shift) + var(--drift-y, 0px)), 0) scale(var(--sky-scale));
+  transform-origin: 50% 45%;
+  will-change: transform;
+}
+.sky img {
+  object-position: center 44%;
+  filter: saturate(1.16) brightness(1.04) contrast(1.04);
+  will-change: transform;
+  animation: skyDrift 16s ease-in-out infinite alternate;
+}
+.cloudVeil {
+  pointer-events: none;
+  opacity: 0.42;
+  background:
+    radial-gradient(48% 24% at 22% 62%, rgba(255, 255, 255, 0.56) 0%, transparent 72%),
+    radial-gradient(54% 28% at 68% 54%, rgba(255, 255, 255, 0.48) 0%, transparent 74%),
+    radial-gradient(40% 20% at 45% 78%, rgba(235, 248, 255, 0.44) 0%, transparent 72%);
+  will-change: transform;
+  animation: cloudPass 18s ease-in-out infinite alternate;
+}
+.shaderCanvas {
+  width: 100%;
+  height: 100%;
+  opacity: .66;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.skySunGlow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 46% at 50% 34%, rgba(255, 255, 255, 0.34) 0%, rgba(189, 224, 254, 0.14) 50%, transparent 80%);
+  mix-blend-mode: screen;
+  animation: sunPulse 6s ease-in-out infinite alternate;
+}
+.cloudBloom {
+  position: absolute;
+  left: var(--mix-x, 50%);
+  top: var(--mix-y, 35%);
+  width: clamp(220px, 34vw, 460px);
+  height: clamp(160px, 24vw, 320px);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(26px);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(189, 224, 254, 0.42) 48%, transparent 100%);
+}
+
+.grade {
+  background: linear-gradient(180deg, rgba(16, 88, 152, 0.14) 0%, rgba(44, 134, 206, 0.10) 52%, rgba(23, 98, 160, 0.22) 100%);
+}
+.fog { opacity: var(--fog); background: linear-gradient(180deg, transparent 52%, color-mix(in srgb, var(--paper) 55%, transparent) 78%, var(--paper) 100%); }
+
+@keyframes skyDrift {
+  0% { transform: scale(1.13) translate3d(-4.2%, 0.4%, 0); }
+  100% { transform: scale(1.17) translate3d(4.2%, -1.4%, 0); }
+}
+@keyframes cloudPass {
+  0% { transform: translate3d(-8%, 1%, 0) scale(1.06); }
+  100% { transform: translate3d(8%, -1.5%, 0) scale(1.12); }
+}
+@keyframes sunPulse {
+  0% { opacity: .66; transform: scale(.98); }
+  100% { opacity: 1; transform: scale(1.04); }
+}
+
+.foreground { margin-top: calc(-1 * max(30rem, 100svh)); position: relative; }
+
+@media (prefers-reduced-motion: reduce) {
+  .visual { position: absolute; inset: 0 0 auto; z-index: auto; }
+  .visual img, .cloudVeil, .skySunGlow { animation: none; }
+  .foreground { margin-top: 0; }
+}

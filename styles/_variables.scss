@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light;
+  --baby-blue: #bde0fe;
+  --baby-blue-deep: #8ecae6;
+  --pantone-sky: #76b5e8;
+  --pantone-sky-soft: #d5ecfc;
+  --pantone-sky-mist: #ecf6fe;
+  --pantone-sky-deep: #0b3d69;
+  --paper: #eff7fe;
+  --surface: #e0f1fc;
+  --raised: #f7fbff;
+  --glass-bg: rgba(242, 250, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-shadow: 0 22px 54px -20px rgba(10, 58, 102, 0.25);
+  --ink: #09263e;
+  --muted: #325a7a;
+  --line: #b2d6ef;
+  --accent: #0c5a94;
+  --accent-soft: #c7e5fa;
+  --focus: #0a4e80;
+  --action: #0a3b64;
+  --on-action: #f5fbff;
+  --error: #9c3428;
+  --veil: rgba(8, 36, 64, 0.56);
+  --max-width: 1320px;
+  --gutter: clamp(1.125rem, 5.5vw, 6.5rem);
+  --section-y: clamp(3.6rem, 6.4vw, 5.4rem);
+  --radius: 1.125rem;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --spring: cubic-bezier(.34, 1.4, .5, 1);
+}

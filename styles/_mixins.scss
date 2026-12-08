@@ -1,0 +1,7 @@
+@mixin shell {
+  width: min(100% - 2 * var(--gutter), var(--max-width));
+  margin-inline: auto;
+}
+@mixin small {
+  @media (max-width: 720px) { @content; }
+}

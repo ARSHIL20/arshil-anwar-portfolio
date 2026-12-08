@@ -1,0 +1,89 @@
+.wrap {
+  position: relative;
+}
+.hiddenSvg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.presentation {
+  margin-block-start: .85rem;
+  border-radius: .95rem;
+  border: 1px solid var(--line);
+  isolation: isolate;
+  overflow: hidden;
+  background: #edf7fe;
+}
+.presentation :global(.ea-hero) {
+  min-height: clamp(480px, 68dvh, 660px);
+  --color-ea-page: #edf7fe;
+  --color-ea-accent: #0d62a6;
+  --color-ea-ink: #08253e;
+  --color-ea-muted: #2e5d84;
+  --color-ea-paper: #d9eeff;
+}
+/* Keep native cursor crisp & remove the circular "Click" overlay over Featured Project */
+.presentation :global(.ea-has-cursor),
+.presentation :global(.ea-has-cursor) * {
+  cursor: auto !important;
+}
+.presentation :global(.ea-has-cursor) a,
+.presentation :global(.ea-has-cursor) button,
+.presentation :global(.ea-book-frame) {
+  cursor: pointer !important;
+}
+.presentation :global(.ea-hero > div[aria-hidden].pointer-events-none) {
+  display: none !important;
+}
+.presentation :global(.ea-book-frame) {
+  overflow: hidden !important;
+  border-color: rgba(12, 90, 148, 0.28) !important;
+}
+.presentation :global(.ea-book-3d) {
+  height: 76cqh !important;
+}
+.presentation :global(.ea-book-cover-inside) {
+  padding: 9% 8% 9% 10% !important;
+  gap: 1.4cqh !important;
+  overflow: hidden !important;
+}
+.presentation :global(.ea-book-page) {
+  padding: 8% 8% 8% 11% !important;
+  gap: 1.2cqh !important;
+  justify-content: safe center !important;
+  overflow: hidden !important;
+}
+.presentation :global(.ea-book-page-chapter) {
+  font-size: clamp(4.5px, 2.7cqh, 8.5px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.12em !important;
+}
+.presentation :global(.ea-book-inside-title) {
+  font-size: clamp(6px, 4.7cqh, 12.5px) !important;
+  line-height: 1.06 !important;
+  white-space: normal !important;
+  overflow-wrap: break-word;
+}
+.presentation :global(.ea-book-page-text) {
+  font-size: clamp(5.2px, 4.1cqh, 9.5px) !important;
+  line-height: 1.32 !important;
+  overflow-wrap: break-word;
+}
+.presentation :global(.ea-intro-description) {
+  font-size: clamp(11.5px, 13.5 * var(--ea-u), 15px) !important;
+  line-height: 1.48 !important;
+}
+.presentation :global(.ea-book-folio) {
+  display: none !important;
+}
+.presentation :global(.ea-book-caption) {
+  margin-top: 8px !important;
+}
+.presentation :global(.ea-ink-portrait) {
+  filter: url(#elias-sky-duotone) !important;
+}
+.presentation :global(.ea-splash) {
+  display: none !important;
+  pointer-events: none !important;
+}

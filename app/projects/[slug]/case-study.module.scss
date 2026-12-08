@@ -1,0 +1,19 @@
+.main { padding-block: 7rem clamp(3rem, 8vw, 7rem); }
+.header { display: grid; gap: 1rem; padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
+.header p { max-width: 45rem; }
+.links { display: flex; flex-wrap: wrap; gap: .65rem; }
+.visual > div { aspect-ratio: 2.1; }
+.facts { display: grid; grid-template-columns: 1fr 1.45fr 1.45fr; gap: 1rem 2.5rem; padding-block: 1.3rem; border-block: 1px solid var(--line); }
+.facts dd { margin: .6rem 0 0; line-height: 1.6; font-size: .91rem; }
+.facts ul { margin: 0; }
+.article { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.3rem 4rem; margin-block: 3.5rem; }
+.article h2 { font-family: var(--font-display), serif; font-weight: 400; font-size: clamp(2.15rem, 4vw, 3.6rem); line-height: .98; margin-block-end: .8rem; }
+.article p, .article li { line-height: 1.75; color: var(--muted); }
+.article ul { margin: 0; padding-left: 1.2rem; }
+.projectNav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); }
+.projectNav a { min-height: 44px; }
+@media (max-width: 680px) {
+  .facts, .article { grid-template-columns: 1fr; }
+  .article { margin-block: 2.5rem; }
+  .visual > div { aspect-ratio: 1.45; }
+}
