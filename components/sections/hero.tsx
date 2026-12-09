@@ -38,7 +38,13 @@ export function Hero() {
         const supported = Boolean(probe?.getExtension('EXT_color_buffer_float'));
         probe?.getExtension('WEBGL_lose_context')?.loseContext();
         setFluidEligible(supported);
-        if (supported) setFluidActive(true);
+        if (supported) {
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(() => setFluidActive(true), { timeout: 500 });
+          } else {
+            globalThis.setTimeout(() => setFluidActive(true), 250);
+          }
+        }
       } else if (fluidEligible) {
         setFluidActive(true);
       }
