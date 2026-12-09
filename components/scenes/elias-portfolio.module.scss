@@ -93,9 +93,18 @@
     min-height: auto;
     padding-block: 1.25rem 1.75rem;
     padding-inline: 1rem;
+    gap: 1rem !important;
+  }
+  .presentation :global(.ea-ink-portrait) {
+    max-width: min(50vw, 200px) !important;
+    max-height: 210px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: cover !important;
+    margin-inline: auto !important;
   }
   .presentation :global(.ea-book-3d) {
-    height: min(56dvh, 360px) !important;
+    height: min(50dvh, 320px) !important;
   }
   .presentation :global(.ea-intro-description) {
     font-size: 0.95rem !important;

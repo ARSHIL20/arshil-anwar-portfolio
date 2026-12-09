@@ -26,10 +26,9 @@
 
 @media (max-width: 768px) {
   .pet {
-    top: auto;
-    bottom: max(1rem, env(safe-area-inset-bottom));
-    right: max(.65rem, env(safe-area-inset-right));
-    width: 74px;
+    top: 15vh;
+    right: max(.5rem, env(safe-area-inset-right));
+    width: clamp(68px, 14vw, 88px);
   }
 }
 
