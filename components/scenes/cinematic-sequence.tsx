@@ -181,8 +181,17 @@ export function CinematicSequence({ children }: { children: ReactNode }) {
     const enable = () => setWebgl(true);
     const node = root.current;
     node?.addEventListener('pointerdown', enable, { once: true, passive: true });
+    let idleId = 0;
+    let timerId: ReturnType<typeof setTimeout> | undefined;
+    if ('requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(enable, { timeout: 1800 });
+    } else {
+      timerId = globalThis.setTimeout(enable, 1400);
+    }
     return () => {
       node?.removeEventListener('pointerdown', enable);
+      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+      if (timerId) globalThis.clearTimeout(timerId);
     };
   }, [motionOk]);
 

@@ -35,6 +35,7 @@ button, summary { cursor: pointer; }
 img { display: block; max-width: 100%; }
 svg { flex-shrink: 0; }
 section[id], main[id] { scroll-margin-top: .75rem; }
+main > section:not(#home) { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 [hidden] { display: none !important; }
 .shell { @include shell; }
 .section { padding-block: var(--section-y); }

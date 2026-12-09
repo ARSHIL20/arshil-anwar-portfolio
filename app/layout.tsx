@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { Providers } from '@/components/providers/providers';
 import { siteTitle, siteUrl } from '@/data/profile';
-import 'lenis/dist/lenis.css';
 import './globals.scss';
 
 const bodyFont = localFont({ src: '../styles/fonts/manrope.woff2', variable: '--font-body', weight: '200 800', display: 'swap' });

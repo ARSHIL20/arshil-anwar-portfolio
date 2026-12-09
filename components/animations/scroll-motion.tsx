@@ -19,6 +19,8 @@ export function ScrollMotion() {
       ScrollTrigger.config({ ignoreMobileResize: true });
       const media = gsap.matchMedia();
       media.add('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+        // @ts-expect-error CSS side-effect import for desktop Lenis
+        void import('lenis/dist/lenis.css');
         const lenis = new Lenis({
           lerp: 0.085,
           smoothWheel: true,

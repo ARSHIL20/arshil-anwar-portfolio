@@ -22,6 +22,10 @@ function Folder({ group, image, onSelect }: { group: CertificateGroup; image: st
     if (!element) return;
     const observer = new ResizeObserver(([entry]) => setWidth(Math.min(245, Math.max(166, entry.contentRect.width - 32))));
     observer.observe(element);
+    if (element.getBoundingClientRect().top < window.innerHeight + 950) {
+      setReady(true);
+      return () => observer.disconnect();
+    }
     const visibility = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       setReady(true);
