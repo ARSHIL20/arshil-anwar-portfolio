@@ -95,7 +95,7 @@ export function Hero() {
         >
           <h1
             id="hero-name"
-            className={fluidPainted ? 'visually-hidden' : styles.name}
+            className={fluidPainted || (motionOk && fluidEligible !== false) ? 'visually-hidden' : styles.name}
           >
             Arshil <em>Anwar</em>
           </h1>
