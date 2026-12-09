@@ -19,16 +19,30 @@ const PET_MOODS: Mood[] = ['sparkle', 'love'];
 export function CloudCompanion() {
   const reduced = useSafeReducedMotion();
   const [motionOk, setMotionOk] = useState(false);
+  const [idleReady, setIdleReady] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: no-preference)');
     const update = () => setMotionOk(media.matches);
     update();
     media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
+
+    let idleId = 0;
+    let timerId: ReturnType<typeof setTimeout> | undefined;
+    if ('requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(() => setIdleReady(true), { timeout: 1200 });
+    } else {
+      timerId = globalThis.setTimeout(() => setIdleReady(true), 800);
+    }
+
+    return () => {
+      media.removeEventListener('change', update);
+      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+      if (timerId) globalThis.clearTimeout(timerId);
+    };
   }, []);
 
-  if (!motionOk || reduced) return null;
+  if (!motionOk || reduced || !idleReady) return null;
   return <CloudCompanionStage />;
 }
 
