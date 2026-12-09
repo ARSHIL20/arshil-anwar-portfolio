@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowDownToLine, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { SiteHeader } from '@/components/layout/site-header';
+import { PdfViewer } from '@/components/resume/pdf-viewer';
 import { profile, siteUrl } from '@/data/profile';
 
 const resumeUrl = siteUrl();
@@ -36,7 +37,7 @@ export default function ResumePage() {
             <a className="pill outline resume-open resume-highlight" href={profile.resume} target="_blank" rel="noopener noreferrer">Open PDF <ArrowUpRight size={16} aria-hidden="true" /></a>
             <a className="pill primary" href={profile.resume} download>Download PDF <ArrowDownToLine size={16} aria-hidden="true" /></a>
           </div>
-          <iframe title="Arshil Anwar resume PDF preview" src={profile.resume} />
+          <PdfViewer src={profile.resume} title="Arshil Anwar resume PDF preview" />
         </div>
       </main>
     </>

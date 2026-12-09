@@ -87,3 +87,18 @@
   display: none !important;
   pointer-events: none !important;
 }
+
+@media (max-width: 768px) {
+  .presentation :global(.ea-hero) {
+    min-height: auto;
+    padding-block: 1.25rem 1.75rem;
+    padding-inline: 1rem;
+  }
+  .presentation :global(.ea-book-3d) {
+    height: min(56dvh, 360px) !important;
+  }
+  .presentation :global(.ea-intro-description) {
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+  }
+}
