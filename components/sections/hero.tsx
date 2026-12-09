@@ -40,9 +40,9 @@ export function Hero() {
         setFluidEligible(supported);
         if (supported) {
           if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(() => setFluidActive(true), { timeout: 500 });
+            window.requestIdleCallback(() => setFluidActive(true), { timeout: 1800 });
           } else {
-            globalThis.setTimeout(() => setFluidActive(true), 250);
+            globalThis.setTimeout(() => setFluidActive(true), 1200);
           }
         }
       } else if (fluidEligible) {

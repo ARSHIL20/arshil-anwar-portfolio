@@ -30,9 +30,9 @@ export function CloudCompanion() {
     let idleId = 0;
     let timerId: ReturnType<typeof setTimeout> | undefined;
     if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(() => setIdleReady(true), { timeout: 1200 });
+      idleId = window.requestIdleCallback(() => setIdleReady(true), { timeout: 1800 });
     } else {
-      timerId = globalThis.setTimeout(() => setIdleReady(true), 800);
+      timerId = globalThis.setTimeout(() => setIdleReady(true), 1400);
     }
 
     return () => {
