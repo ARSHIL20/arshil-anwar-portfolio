@@ -18,17 +18,17 @@ const PET_MOODS: Mood[] = ['sparkle', 'love'];
 
 export function CloudCompanion() {
   const reduced = useSafeReducedMotion();
-  const [desktopOk, setDesktopOk] = useState(false);
+  const [motionOk, setMotionOk] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    const update = () => setDesktopOk(media.matches);
+    const media = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const update = () => setMotionOk(media.matches);
     update();
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
   }, []);
 
-  if (!desktopOk || reduced) return null;
+  if (!motionOk || reduced) return null;
   return <CloudCompanionStage />;
 }
 

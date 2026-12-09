@@ -49,7 +49,7 @@ export function ProjectVisual({ project, priority = false }: { project: MajorPro
   };
 
   const onMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (reduced || event.pointerType === 'touch' || !rootRef.current) return;
+    if (reduced || !rootRef.current) return;
     if (!tilted) setTilted(true);
     movePos.current.x = event.clientX;
     movePos.current.y = event.clientY;

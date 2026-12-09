@@ -19,34 +19,40 @@ const EliasPortfolio = dynamic(() => import('@/components/scenes/elias-portfolio
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const [finePointer, setFinePointer] = useState(false);
+  const [motionOk, setMotionOk] = useState(false);
   const [fluidEligible, setFluidEligible] = useState<boolean | null>(null);
   const [fluidActive, setFluidActive] = useState(false);
   const [fluidPainted, setFluidPainted] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const media = window.matchMedia('(prefers-reduced-motion: no-preference)');
     const sync = () => {
-      setFinePointer(media.matches);
-      if (!media.matches) setFluidActive(false);
+      const ok = media.matches;
+      setMotionOk(ok);
+      if (!ok) {
+        setFluidActive(false);
+        return;
+      }
+      if (fluidEligible === null) {
+        const probe = document.createElement('canvas').getContext('webgl2');
+        const supported = Boolean(probe?.getExtension('EXT_color_buffer_float'));
+        probe?.getExtension('WEBGL_lose_context')?.loseContext();
+        setFluidEligible(supported);
+        if (supported) setFluidActive(true);
+      } else if (fluidEligible) {
+        setFluidActive(true);
+      }
     };
     sync();
     media.addEventListener('change', sync);
     return () => {
       media.removeEventListener('change', sync);
     };
-  }, []);
+  }, [fluidEligible]);
 
   const activateFluid = () => {
-    if (!finePointer || fluidActive || fluidEligible === false) return;
-    if (fluidEligible === null) {
-      const probe = document.createElement('canvas').getContext('webgl2');
-      const ok = Boolean(probe?.getExtension('EXT_color_buffer_float'));
-      probe?.getExtension('WEBGL_lose_context')?.loseContext();
-      setFluidEligible(ok);
-      if (!ok) return;
-    }
-    setFluidActive(true);
+    if (!motionOk || fluidActive || fluidEligible === false) return;
+    if (fluidEligible) setFluidActive(true);
   };
 
   useEffect(() => {
@@ -93,7 +99,7 @@ export function Hero() {
           >
             Arshil <em>Anwar</em>
           </h1>
-          {finePointer && fluidEligible && fluidActive && (
+          {motionOk && fluidEligible && fluidActive && (
             <div className={styles.fluidOverlay} aria-hidden="true">
               <FluidType
                 lines={['Arshil Anwar']}
