@@ -89,28 +89,28 @@
 }
 
 @media (max-width: 1024px) {
-  .presentation :global(.ea-hero) {
-    min-height: auto;
-    padding-block: 1.25rem 1.75rem;
-    padding-inline: 1rem;
+  .presentation:global(.ea-hero) {
+    min-height: auto !important;
+    padding-block: 1.25rem 1.75rem !important;
+    padding-inline: 1rem !important;
     gap: 1rem !important;
   }
-  .presentation :global(.ea-ink-portrait) {
-    max-width: min(38vw, 150px) !important;
-    max-height: 155px !important;
+  .presentation:global(.ea-hero) :global(.ea-ink-portrait) {
+    max-width: min(36vw, 140px) !important;
+    max-height: 145px !important;
     width: auto !important;
     height: auto !important;
     object-fit: cover !important;
     margin-inline: auto !important;
   }
-  .presentation :global(.ea-book-3d) {
-    height: min(38dvh, 240px) !important;
+  .presentation:global(.ea-hero) :global(.ea-book-3d) {
+    height: min(36dvh, 220px) !important;
     max-width: 100% !important;
   }
-  .presentation :global(.ea-book-frame) {
+  .presentation:global(.ea-hero) :global(.ea-book-frame) {
     max-width: 100% !important;
   }
-  .presentation :global(.ea-intro-description) {
+  .presentation:global(.ea-hero) :global(.ea-intro-description) {
     font-size: 0.95rem !important;
     line-height: 1.5 !important;
   }
