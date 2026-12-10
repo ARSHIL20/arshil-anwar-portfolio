@@ -15,8 +15,10 @@
 .flipCounter { font-size: .92rem; font-weight: 600; color: var(--muted); min-width: 2.6rem; text-align: center; }
 .groups {
   display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(100%, 250px), 1fr);
-  gap: 1.25rem; min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .4rem;
+  gap: 1.25rem; min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -ms-overflow-style: none;
 }
+.groups::-webkit-scrollbar { display: none; }
 .groups > * { scroll-snap-align: start; }
 .group {
   display: flex;

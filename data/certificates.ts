@@ -80,9 +80,10 @@ export const certificates: { professional: CertificateGroup[]; hackathon: Certif
         },
         {
           title: 'Soft Skills Internship',
-          issuer: 'United Institute of Management',
+          issuer: 'United Institute of Management (FUGS)',
+          date: '10 November 2025',
           tile: '/images/sky/day.webp',
-          pendingNote: 'Listed on CV — PDF attachment ready as soon as uploaded.',
+          pendingNote: "10-week Trainer's Training Program in Soft Skills Development (Academic Session 2025–26).",
         },
       ],
     },
