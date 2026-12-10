@@ -79,7 +79,12 @@ export function CertificateArchive({ professional, hackathon }: { professional: 
     setFolderIndex(nextIndex);
     const container = groupsRef.current;
     const target = container?.children[nextIndex] as HTMLElement | undefined;
-    target?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    if (container && target) {
+      container.scrollTo({
+        left: target.offsetLeft - container.offsetLeft,
+        behavior: 'smooth',
+      });
+    }
   };
 
   const hackathonCertificates = useMemo<Certificate[]>(() => {
