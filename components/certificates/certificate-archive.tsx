@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownToLine, ArrowUpRight, FileBadge, ZoomIn } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpRight, ChevronLeft, ChevronRight, FileBadge, ZoomIn } from 'lucide-react';
 import type { Certificate, CertificateGroup } from '@/data/certificates';
 import { hackathons } from '@/data/hackathons';
 import { CurvedCarousel3D, type CurvedSlide } from '@/components/ui/curved-carousel-3d';
@@ -64,11 +64,22 @@ function Folder({ group, image, onSelect }: { group: CertificateGroup; image: st
 export function CertificateArchive({ professional, hackathon }: { professional: CertificateGroup[]; hackathon: CertificateGroup[] }) {
   const [current, setCurrent] = useState<Certificate | null>(null);
   const [zoomed, setZoomed] = useState(false);
+  const [folderIndex, setFolderIndex] = useState(0);
+  const groupsRef = useRef<HTMLDivElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
   const choose = (entry: Certificate) => {
     lastFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setZoomed(false);
     setCurrent(entry);
+  };
+
+  const flipFolder = (direction: -1 | 1) => {
+    if (!professional.length) return;
+    const nextIndex = (folderIndex + direction + professional.length) % professional.length;
+    setFolderIndex(nextIndex);
+    const container = groupsRef.current;
+    const target = container?.children[nextIndex] as HTMLElement | undefined;
+    target?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
   };
 
   const hackathonCertificates = useMemo<Certificate[]>(() => {
@@ -99,9 +110,22 @@ export function CertificateArchive({ professional, hackathon }: { professional: 
     <>
       <div className={styles.grids}>
         <div>
-          <h3>Professional certificates</h3>
+          <div className={styles.sectionHeader}>
+            <h3>Professional certificates</h3>
+            {professional.length > 1 && (
+              <div className={styles.flipControls} aria-label="Flip certificate folders">
+                <button type="button" className={styles.flipBtn} onClick={() => flipFolder(-1)} aria-label="Previous folder">
+                  <ChevronLeft size={18} aria-hidden="true" />
+                </button>
+                <span className={styles.flipCounter}>{folderIndex + 1} / {professional.length}</span>
+                <button type="button" className={styles.flipBtn} onClick={() => flipFolder(1)} aria-label="Next folder">
+                  <ChevronRight size={18} aria-hidden="true" />
+                </button>
+              </div>
+            )}
+          </div>
           {professional.length
-            ? <div className={styles.groups}>{professional.map((group, index) => (
+            ? <div ref={groupsRef} className={styles.groups}>{professional.map((group, index) => (
               <Folder
                 key={group.label}
                 group={group}

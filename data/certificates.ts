@@ -62,25 +62,40 @@ export const certificates: { professional: CertificateGroup[]; hackathon: Certif
       ],
     },
     {
-      label: 'UIM & Coursera',
+      label: 'UIM',
       certificates: [
         {
-          title: 'Generative AI',
-          issuer: 'United Institute of Management & Coursera',
+          title: 'Generative AI and Prompt Engineering',
+          issuer: 'United Institute of Management (FUGS)',
+          date: '13–31 July 2026',
           tile: '/images/sky/day.webp',
-          pendingNote: 'Listed on CV — PDF attachment ready as soon as uploaded.',
+          pendingNote: 'Add-on course completed in BCA Vth Semester.',
         },
         {
-          title: 'Data Analysis',
-          issuer: 'United Institute of Management',
+          title: 'Data Analytics using Excel, SQL and Python',
+          issuer: 'United Institute of Management (FUGS)',
+          date: '13–31 July 2026',
           tile: '/images/sky/descent.webp',
-          pendingNote: 'Listed on CV — PDF attachment ready as soon as uploaded.',
+          pendingNote: 'Add-on course completed in BCA 5th Semester.',
         },
         {
           title: 'Soft Skills Internship',
           issuer: 'United Institute of Management',
           tile: '/images/sky/day.webp',
           pendingNote: 'Listed on CV — PDF attachment ready as soon as uploaded.',
+        },
+      ],
+    },
+    {
+      label: 'Coursera · IBM',
+      certificates: [
+        {
+          title: 'Generative AI: Prompt Engineering',
+          issuer: 'Coursera · IBM Developer Skills Network',
+          date: 'Nov 15, 2026',
+          tile: '/images/ocean/surface.webp',
+          verification: 'https://www.credly.com/badges/e87ea36c-f5ff-46c2-b8c3-186974ae5a6f',
+          pendingNote: 'Verified IBM Digital Credential issued by Coursera.',
         },
       ],
     },
@@ -108,5 +123,45 @@ export const certificates: { professional: CertificateGroup[]; hackathon: Certif
       ],
     },
   ],
-  hackathon: [],
+  hackathon: [
+    {
+      label: 'Hackathon Certificates',
+      certificates: [
+        {
+          title: 'Automate India Hackathon 2026',
+          issuer: 'HackBriven · Microsoft Office Noida',
+          date: '29 August 2026',
+          credential: 'AUTOM-6L22S6',
+          thumbnail: '/images/certificates/Automate-India-Hackathon-2026.jpg',
+          tile: '/images/certificates/Automate-India-Hackathon-2026.jpg',
+        },
+        {
+          title: 'Build Arena Hackathon 2026',
+          issuer: 'HackBriven · Microsoft Office Noida',
+          date: '30 October 2026',
+          credential: 'BUILD-WMM5AQ',
+          thumbnail: '/images/certificates/Build-Arena-Hackathon-2026.jpg',
+          tile: '/images/certificates/Build-Arena-Hackathon-2026.jpg',
+        },
+        {
+          title: 'Vibe Hack 2.0',
+          issuer: 'HackWithIndia · Top 1,000 / 3,000 Teams',
+          tile: '/images/sky/day.webp',
+          pendingNote: 'Certificate of Participation — Top 1,000 teams out of 3,000 participating teams.',
+        },
+        {
+          title: "Reforged '26",
+          issuer: 'BPIT Delhi · Unstop',
+          tile: '/images/ocean/surface.webp',
+          pendingNote: 'Certificate of Participation — Bhagwan Parshuram Institute of Technology (BPIT), Delhi.',
+        },
+        {
+          title: "AppSurD'26 · CONCETTO'26",
+          issuer: 'IIT (ISM) Dhanbad · CyberLabs',
+          tile: '/images/sky/descent.webp',
+          pendingNote: "Certificate of Participation — CONCETTO'26, IIT (ISM) Dhanbad.",
+        },
+      ],
+    },
+  ],
 };

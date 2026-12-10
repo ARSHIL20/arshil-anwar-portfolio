@@ -1,7 +1,23 @@
 .grids { display: grid; gap: 2.15rem; min-width: 0; }
 .grids > div { min-width: 0; }
 .grids h3 { font-size: clamp(1.38rem, 2vw, 1.75rem); font-weight: 800; margin-block-end: .85rem; }
-.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.25rem; min-width: 0; }
+.sectionHeader {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: .85rem;
+}
+.sectionHeader h3 { margin-block-end: 0; }
+.flipControls { display: inline-flex; align-items: center; gap: .45rem; }
+.flipBtn {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--raised); color: var(--ink);
+  cursor: pointer; transition: border-color .2s var(--ease), background .2s var(--ease);
+}
+.flipBtn:hover { border-color: var(--pantone-sky); background: var(--surface); }
+.flipCounter { font-size: .92rem; font-weight: 600; color: var(--muted); min-width: 2.6rem; text-align: center; }
+.groups {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(100%, 250px), 1fr);
+  gap: 1.25rem; min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .4rem;
+}
+.groups > * { scroll-snap-align: start; }
 .group {
   display: flex;
   flex-direction: column;

@@ -45,4 +45,15 @@ export const hackathons: HackathonEntry[] = [
       'Designed user flows, implemented working application modules, and pitched live demos under hackathon deadlines.',
     outcome: 'Live working demo pitched to jury',
   },
+  {
+    name: 'HackWithIndia · Vibe Hack 2.0',
+    year: 'Top 1,000 / 3,000',
+    team: 'Participant',
+    project: 'Vibe Hacks 2.0',
+    brief: 'Placed among the top 1,000 teams out of 3,000 participating teams in Vibe Hacks 2.0',
+    role: 'Hackathon Participant',
+    summary:
+      'Recognized for performance and achievement, placing among the top 1,000 teams out of 3,000 participating teams in Vibe Hacks 2.0.',
+    outcome: 'Top 1,000 of 3,000 teams — Certificate of Participation',
+  },
 ];
