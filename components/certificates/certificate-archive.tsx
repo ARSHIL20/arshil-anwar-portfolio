@@ -161,18 +161,24 @@ export function CertificateArchive({ professional, hackathon }: { professional: 
           <DialogDescription className="lede">
             {current.issuer}{current.date && ` · ${current.date}`}{current.credential && ` · Credential ${current.credential}`}
           </DialogDescription>
-          {current.file && current.thumbnail ? (
+          {current.file || current.thumbnail ? (
             <>
               <div className={styles.links}>
-                <a className="pill outline" href={current.file} target="_blank" rel="noopener noreferrer">Open PDF <ArrowUpRight size={16} aria-hidden="true" /></a>
-                {current.download && <a className="pill outline" href={current.file} download>Download <ArrowDownToLine size={16} aria-hidden="true" /></a>}
+                {current.file && <a className="pill outline" href={current.file} target="_blank" rel="noopener noreferrer">Open PDF <ArrowUpRight size={16} aria-hidden="true" /></a>}
+                {current.file && current.download && <a className="pill outline" href={current.file} download>Download <ArrowDownToLine size={16} aria-hidden="true" /></a>}
                 {current.verification && <a className="pill outline" href={current.verification} target="_blank" rel="noopener noreferrer">Verify <ArrowUpRight size={16} aria-hidden="true" /></a>}
-                <button className="pill outline" type="button" aria-pressed={zoomed} onClick={() => setZoomed((value) => !value)}>
-                  <ZoomIn size={16} aria-hidden="true" /> {zoomed ? 'Fit preview' : 'Zoom preview'}
-                </button>
+                {current.thumbnail && (
+                  <button className="pill outline" type="button" aria-pressed={zoomed} onClick={() => setZoomed((value) => !value)}>
+                    <ZoomIn size={16} aria-hidden="true" /> {zoomed ? 'Fit preview' : 'Zoom preview'}
+                  </button>
+                )}
               </div>
               <div className={styles.preview} data-zoom={zoomed || undefined}>
-                <Image src={current.thumbnail} alt={`${current.title} certificate issued to Arshil Anwar`} width={1400} height={990} sizes="(max-width: 700px) 95vw, 900px" />
+                {current.thumbnail ? (
+                  <Image src={current.thumbnail} alt={`${current.title} certificate issued to Arshil Anwar`} width={1400} height={990} sizes="(max-width: 700px) 95vw, 900px" />
+                ) : (
+                  <iframe src={current.file} title={`${current.title} PDF`} className={styles.pdfFrame} />
+                )}
               </div>
             </>
           ) : (
