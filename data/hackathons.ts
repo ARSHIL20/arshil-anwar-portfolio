@@ -56,4 +56,48 @@ export const hackathons: HackathonEntry[] = [
       'Recognized for performance and achievement, placing among the top 1,000 teams out of 3,000 participating teams in Vibe Hacks 2.0.',
     outcome: 'Top 1,000 of 3,000 teams — Certificate of Participation',
   },
+  {
+    name: 'Automate India Hackathon 2026',
+    year: 'Aug 2026',
+    team: 'Participant',
+    project: 'Automate India',
+    brief: 'Actively participated at Automate India Hackathon 2026 Powered by HackBriven at Microsoft Office Noida',
+    role: 'Hackathon Participant',
+    summary:
+      'Built and presented automation-focused solutions at Microsoft Office Noida on 29 August 2026.',
+    outcome: 'Certificate of Recognition (AUTOM-6L22S6)',
+  },
+  {
+    name: 'Build Arena Hackathon 2026',
+    year: 'Oct 2026',
+    team: 'Participant',
+    project: 'Build Arena',
+    brief: 'Actively participated at Build Arena Hackathon Powered by HackBriven at Microsoft Office Noida',
+    role: 'Hackathon Participant',
+    summary:
+      'Built and pitched rapid prototypes at Microsoft Office Noida on 30 October 2026.',
+    outcome: 'Certificate of Participation (BUILD-WMM5AQ)',
+  },
+  {
+    name: "Reforged '26",
+    year: '2026',
+    team: 'Participant',
+    project: "Reforged '26",
+    brief: "Participated in Reforged '26 organised by Bhagwan Parshuram Institute of Technology (BPIT), Delhi",
+    role: 'Hackathon Participant',
+    summary:
+      "Represented United Institute of Management, Allahabad in Reforged '26 organised by BPIT Delhi.",
+    outcome: 'Certificate of Participation',
+  },
+  {
+    name: "AppSurD'26 · CONCETTO'26",
+    year: '2026',
+    team: 'Participant',
+    project: "AppSurD'26",
+    brief: "Active participation in AppSurD'26, organized as part of CONCETTO'26 at IIT (ISM) Dhanbad",
+    role: 'Hackathon Participant',
+    summary:
+      "Competed in AppSurD'26 organized by CyberLabs as part of CONCETTO'26 at IIT (ISM) Dhanbad.",
+    outcome: 'Certificate of Participation',
+  },
 ];
